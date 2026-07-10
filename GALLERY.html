@@ -1,0 +1,1188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BMUN — Conference Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Lato:wght@300;400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  /* ===================== GLOBAL & VARIABLES ===================== */
+  :root{
+    --bg: #0d0f12;
+    --bg-2: #14171c;
+    --ink: #e7e2d6;
+    --ink-dim: #9a968b;
+    --copper: #c08552;
+    --indigo: #2b2e4a;
+    --sage: #8a9a7e;
+    --line: rgba(231,226,214,0.14);
+    --radius: 26px;
+    --header-offset: 160px;
+  }
+  
+  *{ box-sizing:border-box; }
+  
+  html,body{
+    margin:0; padding:0; width:100%;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(43,46,74,0.55), transparent 55%),
+      radial-gradient(ellipse at 50% 110%, rgba(192,133,82,0.10), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Lato', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    padding-bottom: 60px;
+  }
+
+  .noise{
+    position:fixed; inset:0; pointer-events:none; opacity:0.035; mix-blend-mode:overlay; z-index:5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/filter%3E%3C/svg%3E");
+  }
+
+  .divider{
+    display:flex; align-items:center; gap:16px;
+    max-width:700px; margin: 46px auto; padding: 0 40px;
+  }
+  .divider::before, .divider::after{
+    content:''; flex:1; height:1px;
+    background:linear-gradient(90deg, transparent, var(--line), transparent);
+  }
+  .divider .dot{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--copper);
+    box-shadow: 0 0 12px rgba(192,133,82,0.6);
+  }
+
+  /* ===================== DOUBLE-TILE FOOTER LAYOUT ===================== */
+  .footer-container {
+    max-width: 1440px;
+    margin: 60px auto 20px auto;
+    padding: 0 4%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .footer-tile-top, .footer-tile-bottom {
+    background: rgba(20, 23, 28, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    padding: 40px 50px;
+  }
+
+  .footer-tile-top {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 40px;
+  }
+
+  .footer-column h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    margin: 0 0 16px 0;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 8px;
+  }
+
+  .footer-nav-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .footer-column a, .footer-column p, .footer-column span {
+    font-size: 0.95rem;
+    color: var(--ink-dim);
+    text-decoration: none;
+    line-height: 1.6;
+    margin: 0;
+    transition: color 0.2s ease;
+  }
+
+  .footer-column a:hover {
+    color: #ffffff;
+  }
+
+  .footer-column .info-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .footer-column .info-item i {
+    color: #2563eb;
+    font-size: 1.1rem;
+    width: 16px;
+  }
+
+  .footer-tile-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+  }
+
+  .footer-logo-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+
+  .footer-logo-circle img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+
+  .footer-tile-bottom h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    margin: 0 4px 6px 0;
+    color: #ffffff;
+  }
+
+  .footer-tile-bottom .credit {
+    font-size: 0.85rem;
+    color: var(--ink-dim);
+    margin-bottom: 12px;
+  }
+
+  .footer-tile-bottom .copyright {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.3);
+  }
+
+  /* ===================== HEADER & NAVIGATION ===================== */
+  .header-container {
+      position: fixed;
+      top: 24px;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 0 4%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+  }
+
+  .brand-left {
+      pointer-events: auto;
+      background: rgba(10, 12, 20, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 9999px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  .brand-logo {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+  }
+
+  .nav-right-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      pointer-events: auto;
+  }
+
+  .nav-pill-right {
+      pointer-events: auto;
+      background: rgba(10, 12, 20, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 9999px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      height: 54px;
+  }
+
+  .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 14px;
+      color: rgba(255, 255, 255, 0.7);
+      border-radius: 9999px;
+      text-decoration: none;
+      transition: gap 0.35s cubic-bezier(0.25, 1, 0.5, 1), padding 0.35s cubic-bezier(0.25, 1, 0.5, 1), color 0.2s ease, background-color 0.2s ease;
+      background: transparent;
+      border: 1px solid transparent;
+  }
+
+  .nav-item:hover, .nav-item.active {
+      color: #ffffff;
+      padding: 0 18px;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.05);
+  }
+
+  .nav-item i {
+      position: relative;
+      z-index: 2;
+      font-size: 1rem;
+  }
+
+  .nav-text {
+      position: relative;
+      z-index: 2;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      max-width: 0;
+      opacity: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: max-width 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease;
+  }
+
+  .nav-item:hover .nav-text, .nav-item.active .nav-text {
+      max-width: 120px;
+      opacity: 1;
+  }
+
+  /* Register CTA Bubble */
+  .register-bubble {
+      pointer-events: auto;
+      position: relative;
+      background: rgba(37, 99, 235, 0.15);
+      border: 1px solid rgba(37, 99, 235, 0.4);
+      border-radius: 9999px;
+      padding: 6px 36px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 8px 32px rgba(37, 99, 235, 0.15);
+      overflow: hidden;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s ease;
+  }
+
+  .register-bubble:hover {
+      border-color: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 12px 40px rgba(37, 99, 235, 0.4);
+      transform: scale(1.02);
+  }
+
+  .register-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.06em;
+  }
+
+  .register-content i {
+      font-size: 1rem;
+      transition: transform 0.3s ease;
+  }
+
+  .register-bubble:hover .register-content i {
+      transform: translateX(4px) scale(1.1);
+  }
+
+  /* ===================== HERO SECTION ===================== */
+  .photo-hero{
+    position:relative;
+    min-height:100vh;
+    margin-top:0;
+    padding:var(--header-offset, 160px) 24px 60px;
+    border-radius:0;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+      linear-gradient(180deg, rgba(13,15,18,0.55) 0%, rgba(13,15,18,0.55) 55%, var(--bg) 100%),
+      linear-gradient(rgba(13,15,18,0.35), rgba(13,15,18,0.55)),
+      url('https://picsum.photos/id/1015/1800/1100') center/cover no-repeat;
+  }
+
+  .photo-hero h1.display{
+    font-family:'Anton', sans-serif;
+    font-size:clamp(52px, 8.5vw, 115px);
+    line-height:0.95;
+    letter-spacing:0.02em;
+    text-transform:uppercase;
+    margin-top: -45px;
+    margin-bottom:16px;
+    color: var(--ink);
+  }
+
+  .photo-hero .subtext{
+    font-family:'Lato', sans-serif;
+    font-weight:300;
+    font-size:clamp(14px, 2vw, 16px);
+    max-width:620px;
+    margin:0 auto 34px;
+    line-height:1.6;
+    color: rgba(231,226,214,0.8);
+  }
+
+  .photo-hero .hero-btn-row{ display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-bottom:46px; }
+
+  .photo-hero .hero-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;
+    padding:15px 30px; border-radius:9999px; text-decoration:none; cursor:pointer;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .photo-hero .hero-btn.solid{ background: var(--ink); color:#0d0f12; border:1px solid var(--ink); }
+  .photo-hero .hero-btn.solid:hover{ transform: translateY(-2px); background:#f4f1ea; }
+  .photo-hero .hero-btn.outline{ background: rgba(231,226,214,0.05); color: var(--ink); border:1px solid rgba(231,226,214,0.22); backdrop-filter: blur(6px); }
+  .photo-hero .hero-btn.outline:hover{ transform: translateY(-2px); border-color: var(--copper); }
+
+  .photo-hero .hero-scroll-cue{
+    color: rgba(231,226,214,0.5);
+    font-size:20px;
+    animation: heroBounce 2s ease-in-out infinite;
+    text-decoration:none;
+    margin-top: 20px;
+  }
+
+  @keyframes heroBounce{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(8px); }
+  }
+
+  /* ===================== INTER-PAGE TEXT TRANSITION ===================== */
+  .page-text-transition-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99998;
+    background: #070b12;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+  }
+  .page-text-transition-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .page-text-transition-label {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(42px, 10vw, 108px);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--ink);
+    transform: translateY(30px);
+    opacity: 0;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  }
+  .page-text-transition-overlay.show-label .page-text-transition-label {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .page-text-transition-overlay.exit .page-text-transition-label {
+    transform: translateY(-20px);
+    opacity: 0;
+    transition-duration: 0.3s;
+  }
+
+  /* ===================== FLOATING GLASS NAV (BOTTOM) ===================== */
+  .glass-nav{
+    position:fixed; left:50%; bottom:28px; z-index:40;
+    transform:translateX(-50%);
+    display:flex; justify-content:center;
+  }
+  .glass-pill{
+    display:flex; align-items:center; gap:4px;
+    padding:7px;
+    border-radius:999px;
+    background:rgba(231,226,214,0.07);
+    backdrop-filter:blur(26px) saturate(180%);
+    -webkit-backdrop-filter:blur(26px) saturate(180%);
+    border:1px solid rgba(231,226,214,0.16);
+    box-shadow:0 20px 50px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.07);
+  }
+  .pill-item{
+    position:relative;
+    display:flex; align-items:center;
+    padding:12px 26px;
+    border-radius:999px;
+    font-family:'Bebas Neue', sans-serif;
+    font-size:17px; letter-spacing:0.06em;
+    color:var(--ink-dim);
+    cursor:pointer;
+    white-space:nowrap;
+    transition: background .35s ease, color .35s ease;
+  }
+  .pill-item:hover{ color:var(--ink); }
+  .pill-item.active{
+    background:linear-gradient(135deg, var(--copper), #8a5a37);
+    color:#0d0f12;
+  }
+  .pill-submenu{
+    display:flex; align-items:center; gap:6px;
+    max-width:0; opacity:0; margin-left:0;
+    overflow:hidden;
+    transition: max-width .55s cubic-bezier(.4,0,.2,1), opacity .35s ease, margin-left .55s ease;
+  }
+  .pill-item[data-tab="25"]:hover .pill-submenu,
+  .pill-item[data-tab="24"]:hover .pill-submenu{
+    max-width:640px; opacity:1; margin-left:10px;
+  }
+  .sub-item{
+    padding:8px 16px;
+    border-radius:999px;
+    background:rgba(231,226,214,0.05);
+    border:1px solid rgba(231,226,214,0.08);
+    font-family:'Bebas Neue', sans-serif;
+    font-size:13px; letter-spacing:0.04em;
+    color:var(--ink-dim);
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .sub-item:hover{
+    background:rgba(192,133,82,0.16);
+    border-color:rgba(192,133,82,0.4);
+    color:var(--ink);
+  }
+
+  /* ===================== GALLERY CAROUSEL LAYOUT ===================== */
+  .gallery-section{ padding: 30px 0 10px 0; }
+  .section-label{
+    text-align:center;
+    font-family:'Bebas Neue', sans-serif;
+    font-weight:400;
+    font-size:46px;
+    letter-spacing:0.03em;
+    margin-bottom: 6px;
+  }
+  .section-label span{ color:var(--copper); }
+  .section-tag{
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px; letter-spacing:0.16em;
+    color:var(--ink-dim); text-transform:uppercase;
+    margin-bottom: 28px;
+  }
+
+  .gallery-layout-wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 64px;
+    max-width: 1440px;
+    margin: 40px auto 0 auto;
+    padding: 0 4%;
+  }
+
+  .gallery-img-placeholder {
+    flex: 0 0 550px;
+    height: 520px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.3s ease;
+  }
+  
+  .gallery-img-placeholder:hover {
+    border-color: var(--copper);
+  }
+
+  .gallery-img-placeholder .placeholder-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--ink-dim);
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .gallery-carousel-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    width: 100%;
+  }
+
+  .glass-title-tag {
+    width: 100%;
+    background: rgba(231, 226, 214, 0.05);
+    backdrop-filter: blur(20px) saturate(130%);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 14px 32px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    color: var(--ink);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    margin-bottom: 0px;
+    z-index: 10;
+    text-align: center;
+  }
+
+  .stage{
+    position:relative;
+    width: 100%;
+    height: 58vh;
+    min-height: 400px;
+    perspective: 1600px;
+    perspective-origin: 50% 45%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    touch-action:none;
+    cursor: grab;
+  }
+  .stage.dragging{ cursor:grabbing; }
+
+  .vortex{
+    position:relative;
+    width:100%; height:100%;
+    transform-style:preserve-3d;
+  }
+
+  .tile{
+    position:absolute;
+    top:50%; left:50%;
+    width: 250px; height: 330px;
+    margin:-165px 0 0 -125px;
+    transform-style:preserve-3d;
+    will-change:transform;
+    cursor:pointer;
+  }
+
+  .tile .frame-inner{
+    position:absolute; inset:0;
+    border-radius: var(--radius);
+    overflow:hidden;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.65), 0 0 0 1px var(--line);
+    background:var(--bg-2);
+  }
+
+  .layer{
+    position:absolute; inset:-6%;
+    background-size:cover; background-position:center;
+    will-change:transform;
+  }
+  .layer.bg{ filter:saturate(0.85) contrast(1.02); }
+  .layer.fg{
+    opacity:0.9;
+    filter: saturate(1.05) contrast(1.08) brightness(1.03);
+    mask-image: linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 60%, rgba(0,0,0,0.55) 100%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 60%, rgba(0,0,0,0.55) 100%);
+  }
+  .vignette{
+    position:absolute; inset:0;
+    background: linear-gradient(180deg, rgba(13,15,18,0) 55%, rgba(13,15,18,0.55) 100%),
+                linear-gradient(0deg, rgba(13,15,18,0) 70%, rgba(13,15,18,0.35) 100%);
+    pointer-events:none;
+  }
+  .tile-index{
+    position:absolute; bottom:12px; left:16px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px; letter-spacing:0.1em;
+    color:var(--ink); opacity:0.75; z-index:3;
+  }
+  .tile-glow{
+    position:absolute; inset:0;
+    border-radius: var(--radius);
+    box-shadow: 0 0 0 1px rgba(192,133,82,0);
+    transition: box-shadow 0.4s ease;
+    pointer-events:none;
+  }
+  .tile.is-active .tile-glow{
+    box-shadow: 0 0 0.5px rgba(192,133,82,0.6), 0 0 44px rgba(192,133,82,0.14);
+  }
+
+  /* ===================== LIGHTBOX ===================== */
+  .lightbox{
+    position:fixed; inset:0; z-index:100;
+    background:rgba(9,10,12,0.88);
+    backdrop-filter: blur(6px);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none;
+    transition:opacity 0.35s ease;
+  }
+  .lightbox.open{ opacity:1; pointer-events:auto; }
+  .lightbox-card{
+    position:relative;
+    width:min(64vw, 560px);
+    aspect-ratio: 3/4;
+    border-radius: var(--radius);
+    overflow:hidden;
+    box-shadow:0 60px 120px -40px rgba(0,0,0,0.8), 0 0 0 1px var(--line);
+    transform: scale(0.92) translateY(20px);
+    transition: transform 0.4s cubic-bezier(.2,.8,.2,1);
+    background-size:cover; background-position:center;
+  }
+  .lightbox.open .lightbox-card{ transform:scale(1) translateY(0); }
+  .lightbox-info{
+    position:absolute; left:0; right:0; bottom:0;
+    padding:22px 26px;
+    background:linear-gradient(0deg, rgba(10,11,13,0.85), transparent);
+  }
+  .lightbox-info .cap-title{ font-family:'Bebas Neue', sans-serif; font-size:26px; letter-spacing:0.03em; }
+  .lightbox-info .cap-sub{ font-family:'Lato', sans-serif; font-size:13px; color:var(--ink-dim); margin-top:4px; }
+  .lightbox-close{
+    position:absolute; top:24px; right:calc(18vw + 24px);
+    width:38px;height:38px;border-radius:50%;
+    border:1px solid var(--line); background:rgba(231,226,214,0.04);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; color:var(--ink);
+  }
+
+  /* ===================== RESPONSIVE / MEDIA BREAKS ===================== */
+  @media (max-width: 1024px) {
+      .header-container { flex-direction: column; gap: 14px; top: 12px; padding: 0 16px; }
+      .brand-left { width: auto; justify-content: center; }
+      .nav-right-wrapper { width: 100%; justify-content: center; flex-wrap: wrap; gap: 10px; }
+      .nav-pill-right { flex-grow: 1; justify-content: center; height: auto; padding: 6px; flex-wrap: wrap; }
+      .register-bubble { flex-grow: 1; height: 54px; }
+      
+      .gallery-layout-wrapper { flex-direction: column; gap: 30px; padding: 0 20px; align-items: center; }
+      .gallery-img-placeholder { width: 100%; max-width: 550px; height: 320px; flex: none; }
+      .gallery-carousel-wrapper { width: 100%; }
+      .footer-tile-top { grid-template-columns: 1fr; gap: 30px; padding: 30px; }
+  }
+
+  @media (max-width: 720px){
+    .photo-hero h1.display{ font-size: clamp(42px, 13vw, 72px); }
+    .lightbox-close{ right:24px; }
+    .lightbox-card{ width:88vw; }
+    .tile{ width:180px; height:238px; margin:-119px 0 0 -90px; }
+    .section-label{ font-size:26px; }
+    .glass-pill{ transform:scale(0.92); }
+  }
+
+  @media (max-height: 700px){
+    .photo-hero{ padding-bottom:36px; }
+    .photo-hero h1.display{ font-size: clamp(38px, 8vw, 76px); }
+    .photo-hero .subtext{ font-size:14px; }
+    .photo-hero .hero-btn-row{ margin-bottom:24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<div id="page-text-transition" class="page-text-transition-overlay" aria-hidden="true">
+  <div class="page-text-transition-label" id="page-text-transition-label"></div>
+</div>
+
+<section class="photo-hero" id="info-top">
+  <h1 class="display">GALLERY</h1>
+  <p class="subtext">Explore Essential Details: Itinerary, Dress Code, and Rules of Procedure.</p>
+  <div class="hero-btn-row">
+    <a href="REGISTER1.html" class="hero-btn solid">Register</a>
+    <a href="#footer" class="hero-btn outline">Contact Us</a>
+  </div>
+  <a href="#section25" class="hero-scroll-cue"><i class="fas fa-chevron-down"></i></a>
+</section>
+
+<div class="header-container">
+  <div class="brand-left">
+    <img src="bmunlogo.png" alt="BMUN Logo" class="brand-logo">
+  </div>
+
+  <div class="nav-right-wrapper">
+    <div class="nav-pill-right">
+      <a href="index.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span class="nav-text">HOME</span>
+      </a>
+      <a href="COUNCILS1.html" class="nav-item">
+        <i class="fas fa-users"></i>
+        <span class="nav-text">COUNCILS</span>
+      </a>
+      <a href="INFORMATION1.html" class="nav-item">
+        <i class="fas fa-info-circle"></i>
+        <span class="nav-text">INFORMATION</span>
+      </a>
+      <a href="GALLERY.html" class="nav-item active">
+        <i class="fas fa-images"></i>
+        <span class="nav-text">GALLERY</span>
+      </a>
+    </div>
+
+    <a href="REGISTER1.html" class="register-bubble">
+      <div class="register-content">
+        <span>REGISTER</span>
+        <i class="fas fa-arrow-right-to-bracket"></i>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="glass-nav">
+  <div class="glass-pill">
+    <div class="pill-item active" data-tab="24" id="pill24">
+      BMUN&rsquo;24
+      <div class="pill-submenu">
+        <div class="sub-item" data-year="24" data-jump="0">Opening Ceremony</div>
+        <div class="sub-item" data-year="24" data-jump="1">Closing Ceremony</div>
+        <div class="sub-item" data-year="24" data-jump="2">Day One</div>
+        <div class="sub-item" data-year="24" data-jump="3">Day Two</div>
+      </div>
+    </div>
+    <div class="pill-item" data-tab="25" id="pill25">
+      BMUN&rsquo;25
+      <div class="pill-submenu">
+        <div class="sub-item" data-year="25" data-jump="0">Opening Ceremony</div>
+        <div class="sub-item" data-year="25" data-jump="1">Closing Ceremony</div>
+        <div class="sub-item" data-year="25" data-jump="2">Day One</div>
+        <div class="sub-item" data-year="25" data-jump="3">Day Two</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="gallery-section" id="section25">
+  <div class="section-label">BMUN <span>&rsquo;25</span></div>
+  <div class="section-tag">Four Moments — This Year&rsquo;s Session</div>
+
+  <div class="gallery-layout-wrapper">
+    <div class="gallery-img-placeholder">
+      <div class="placeholder-text">
+        <i class="fas fa-image" style="font-size: 32px; margin-bottom: 14px; display: block; opacity: 0.5;"></i>
+        Insert Session Image
+      </div>
+    </div>
+
+    <div class="gallery-carousel-wrapper">
+      <div class="glass-title-tag">BMUN&rsquo;25</div>
+      <div class="stage" id="stage25">
+        <div class="vortex" id="vortex25"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><div class="dot"></div></div>
+
+<section class="gallery-section" id="section24">
+  <div class="section-label">BMUN <span>&rsquo;24</span></div>
+  <div class="section-tag">Four Moments — Last Year&rsquo;s Session</div>
+
+  <div class="gallery-layout-wrapper">
+    <div class="gallery-img-placeholder">
+      <div class="placeholder-text">
+        <i class="fas fa-image" style="font-size: 32px; margin-bottom: 14px; display: block; opacity: 0.5;"></i>
+        Insert Session Image
+      </div>
+    </div>
+
+    <div class="gallery-carousel-wrapper">
+      <div class="glass-title-tag">BMUN&rsquo;24</div>
+      <div class="stage" id="stage24">
+        <div class="vortex" id="vortex24"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UPDATED FOOTER -->
+<footer class="footer-container" id="footer">
+  <div class="footer-tile-top">
+    <!-- Navigation -->
+    <div class="footer-column">
+      <h3>NAVIGATION</h3>
+      <div class="footer-nav-grid">
+        <a href="index.html">Home</a>
+        <a href="./resources">Resources</a>
+        <a href="COUNCILS1.html">Councils</a>
+        <a href="./secretariat">Secretariat</a>
+        <a href="#footer">Contact</a>
+        <a href="REGISTER1.html">Register</a>
+      </div>
+    </div>
+
+    <!-- Location -->
+    <div class="footer-column">
+      <h3>LOCATION</h3>
+      <p style="color: #ffffff; font-weight: bold; margin-bottom: 8px;">Bahrain Indian School</p>
+      <p>Building Number 109, Road 7307,<br>Block 473, Abu Saiba, Kingdom of Bahrain</p>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-column">
+      <h3>CONTACT US</h3>
+      <div class="info-item">
+        <i class="fas fa-envelope"></i>
+        <a href="mailto:contact@bmunbh.com">contact@bmunbh.com</a>
+      </div>
+      <div class="info-item">
+        <i class="fab fa-instagram"></i>
+        <a href="https://instagram.com/bmun.bis" target="_blank">@bmun.bis</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-tile-bottom">
+    <div class="footer-logo-circle">
+      <img src="bmunlogo.png" alt="BMUN Logo">
+    </div>
+    <h2>BMUN&rsquo;26</h2>
+    <div class="credit">Powered by Sreyas Sreevalsan</div>
+    <div class="copyright">&copy; 2026 BMUN. ALL RIGHTS RESERVED.</div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-close" id="lightboxClose">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </div>
+  <div class="lightbox-card" id="lightboxCard">
+    <div class="lightbox-info">
+      <div class="cap-title" id="lightboxTitle"></div>
+      <div class="cap-sub" id="lightboxSub"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var header = document.querySelector('.header-container');
+  var root = document.documentElement;
+  if (!header) return;
+
+  function updateHeaderOffset() {
+    var rect = header.getBoundingClientRect();
+    var buffer = window.innerWidth <= 1024 ? 28 : 44;
+    var offset = Math.max(rect.bottom, 0) + buffer;
+    root.style.setProperty('--header-offset', offset + 'px');
+  }
+
+  updateHeaderOffset();
+  window.addEventListener('resize', updateHeaderOffset);
+  window.addEventListener('load', updateHeaderOffset);
+  if (window.ResizeObserver) {
+    new ResizeObserver(updateHeaderOffset).observe(header);
+  }
+})();
+</script>
+
+<script>
+(function(){
+  const imgURL = (id, w, h) => `https://picsum.photos/id/${id}/${w}/${h}`;
+
+  const works25 = [
+    { id: 1015, title: "Opening Ceremony", sub: "General Assembly Hall" },
+    { id: 1016, title: "Closing Ceremony", sub: "Awards & Gaveling Out" },
+    { id: 1018, title: "Day One",          sub: "Committee Sessions Begin" },
+    { id: 1021, title: "Day Two",          sub: "Crisis Floor, Late Session" },
+  ];
+  const works24 = [
+    { id: 1024, title: "Opening Ceremony", sub: "Keynote & Flag Procession" },
+    { id: 1035, title: "Closing Ceremony", sub: "Best Delegate Announcements" },
+    { id: 1040, title: "Day One",          sub: "General Assembly Floor" },
+    { id: 1043, title: "Day Two",          sub: "Unmoderated Caucus" },
+  ];
+
+  function buildCarousel(vortexEl, works){
+    const N = works.length;
+    const tiles = works.map((w, i) => {
+      const tile = document.createElement('div');
+      tile.className = 'tile';
+      tile.dataset.index = i;
+      tile.innerHTML = `
+        <div class="frame-inner">
+          <div class="layer bg" style="background-image:url('${imgURL(w.id, 480, 640)}')"></div>
+          <div class="layer fg" style="background-image:url('${imgURL(w.id, 480, 640)}')"></div>
+          <div class="vignette"></div>
+          <div class="tile-index">${String(i+1).padStart(2,'0')}</div>
+          <div class="tile-glow"></div>
+        </div>`;
+      vortexEl.appendChild(tile);
+      return tile;
+    });
+
+    const stage = vortexEl.parentElement;
+    const state = { pos:0, target:0, mouseX:0, mouseY:0, fgX:0, fgY:0 };
+    function clampTarget(v){ return Math.max(0, Math.min(N - 1, v)); }
+
+    function render(){
+      state.pos += (state.target - state.pos) * 0.11;
+      state.fgX += (state.mouseX - state.fgX) * 0.08;
+      state.fgY += (state.mouseY - state.fgY) * 0.08;
+
+      tiles.forEach((tile, i) => {
+        const delta = i - state.pos;
+        const ad = Math.abs(delta);
+        const spacing = 250;
+        const x = delta * spacing * (1 / (1 + 0.16 * ad));
+        const z = -ad * 150 - ad * ad * 30;
+        const rotY = Math.max(-62, Math.min(62, -delta * 34));
+        const rotZ = Math.max(-6, Math.min(6, delta * 3));
+        const scale = Math.max(0.45, 1 - ad * 0.14);
+        const opacity = Math.max(0.08, 1 - ad * 0.24);
+        const blur = Math.min(ad * 2.1, 9);
+        const zIndex = Math.round(1000 - ad * 10);
+
+        tile.style.zIndex = zIndex;
+        tile.style.opacity = opacity;
+        tile.style.filter = `blur(${blur}px)`;
+        tile.style.transform =
+          `translate3d(${x}px, ${Math.pow(ad,1.4)*6}px, ${z}px) rotateY(${rotY}deg) rotateZ(${rotZ}deg) scale(${scale})`;
+        tile.classList.toggle('is-active', ad < 0.5);
+
+        const activation = Math.max(0, 1 - ad * 1.4);
+        const fgLayer = tile.querySelector('.layer.fg');
+        const bgLayer = tile.querySelector('.layer.bg');
+        const popZ = activation * 26;
+        const px = state.fgX * 18 * activation;
+        const py = state.fgY * 14 * activation;
+        fgLayer.style.transform = `translate3d(${px}px, ${py}px, ${popZ}px) scale(${1 + activation*0.06})`;
+        bgLayer.style.transform = `translate3d(${-px*0.25}px, ${-py*0.25}px, 0px) scale(1.02)`;
+      });
+    }
+
+    let dragging = false, dragStartX = 0, dragStartTarget = 0;
+    stage.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      stage.classList.add('dragging');
+      dragStartX = e.clientX;
+      dragStartTarget = state.target;
+      stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener('pointermove', (e) => {
+      const rect = stage.getBoundingClientRect();
+      state.mouseX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      state.mouseY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      if (dragging){
+        const dx = e.clientX - dragStartX;
+        state.target = clampTarget(dragStartTarget - dx / 130);
+      }
+    });
+    window.addEventListener('pointerup', () => {
+      if (dragging){
+        dragging = false;
+        stage.classList.remove('dragging');
+        state.target = Math.round(state.target);
+      }
+    });
+
+    vortexEl.addEventListener('click', (e) => {
+      const tile = e.target.closest('.tile');
+      if (!tile) return;
+      const i = parseInt(tile.dataset.index, 10);
+      if (Math.abs(i - state.pos) < 0.5){
+        openLightbox(works[i]);
+      } else {
+        state.target = i;
+      }
+    });
+
+    return { render, focusIndex(i){ state.target = clampTarget(i); }, stage };
+  }
+
+  const carousel25 = buildCarousel(document.getElementById('vortex25'), works25);
+  const carousel24 = buildCarousel(document.getElementById('vortex24'), works24);
+
+  function loop(){
+    carousel25.render();
+    carousel24.render();
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  const pill24 = document.getElementById('pill24');
+  const pill25 = document.getElementById('pill25');
+  const section24 = document.getElementById('section24');
+  const section25 = document.getElementById('section25');
+
+  function setActivePill(which){
+    pill24.classList.toggle('active', which === 24);
+    pill25.classList.toggle('active', which === 25);
+  }
+
+  pill24.addEventListener('click', (e) => {
+    if (e.target.closest('.pill-submenu')) return;
+    setActivePill(24);
+    section24.scrollIntoView({ behavior:'smooth', block:'center' });
+  });
+  pill25.addEventListener('click', (e) => {
+    if (e.target.closest('.pill-submenu')) return;
+    setActivePill(25);
+    section25.scrollIntoView({ behavior:'smooth', block:'center' });
+  });
+
+  document.querySelectorAll('.sub-item').forEach(item => {
+    item.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const year = item.dataset.year;
+      const idx = parseInt(item.dataset.jump, 10);
+      const targetSection = year === '25' ? section25 : section24;
+      const targetCarousel = year === '25' ? carousel25 : carousel24;
+      setActivePill(parseInt(year, 10));
+      targetSection.scrollIntoView({ behavior:'smooth', block:'center' });
+      setTimeout(() => targetCarousel.focusIndex(idx), 350);
+    });
+  });
+
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        setActivePill(entry.target.id === 'section25' ? 25 : 24);
+      }
+    });
+  }, { threshold: 0.5 });
+  spy.observe(section24);
+  spy.observe(section25);
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxCard = document.getElementById('lightboxCard');
+  const lightboxTitle = document.getElementById('lightboxTitle');
+  const lightboxSub = document.getElementById('lightboxSub');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  function openLightbox(w){
+    lightboxCard.style.backgroundImage = `url('${imgURL(w.id, 900, 1200)}')`;
+    lightboxTitle.textContent = w.title;
+    lightboxSub.textContent = w.sub;
+    lightbox.classList.add('open');
+  }
+  function closeLightbox(){ lightbox.classList.remove('open'); }
+  
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+})();
+</script>
+
+<script>
+(function initInterPageTextTransition() {
+  var overlay = document.getElementById('page-text-transition');
+  var label = document.getElementById('page-text-transition-label');
+  if (!overlay || !label) return;
+
+  var pageNames = {
+    'index.html': 'HOME',
+    'councils1.html': 'COUNCILS',
+    'informations1.html': 'INFORMATION',
+    'information1.html': 'INFORMATION',
+    'gallery.html': 'GALLERY',
+    'register1.html': 'REGISTER'
+  };
+
+  function getPageLabel(href) {
+    try {
+      var url = new URL(href, window.location.href);
+      var file = url.pathname.split('/').pop() || 'index.html';
+      return pageNames[file.toLowerCase()] || file.replace(/\.html$/i, '').toUpperCase();
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function isIndexPage(href) {
+    try {
+      var url = new URL(href, window.location.href);
+      var file = (url.pathname.split('/').pop() || 'index.html').toLowerCase();
+      return file === 'index.html' || file === '';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function showLabel(text, onDone) {
+    label.textContent = text;
+    overlay.classList.remove('exit');
+    overlay.classList.add('active');
+    overlay.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(function() {
+      overlay.classList.add('show-label');
+      setTimeout(function() {
+        overlay.classList.add('exit');
+        setTimeout(function() {
+          overlay.classList.remove('active', 'show-label', 'exit');
+          overlay.setAttribute('aria-hidden', 'true');
+          if (onDone) onDone();
+        }, 320);
+      }, onDone ? 380 : 520);
+    });
+  }
+
+  var incoming = sessionStorage.getItem('bmun-page-transition');
+  if (incoming) {
+    sessionStorage.removeItem('bmun-page-transition');
+    showLabel(incoming);
+  }
+
+  document.querySelectorAll('a[href]').forEach(function(link) {
+    var href = link.getAttribute('href');
+    var onclickAttr = link.getAttribute('onclick') || '';
+
+    if (!href) return;
+    if (href.startsWith('#')) return;
+    if (/^(mailto:|tel:|javascript:)/i.test(href)) return;
+    if (onclickAttr.indexOf('return false') !== -1) return;
+    if (link.target === '_blank') return;
+
+    var isExternal = false;
+    try {
+      var url = new URL(href, window.location.href);
+      isExternal = url.hostname !== window.location.hostname;
+    } catch (e) {
+      isExternal = false;
+    }
+    if (isExternal) return;
+
+    link.addEventListener('click', function(e) {
+      if (isIndexPage(href)) return;
+      e.preventDefault();
+      var destLabel = getPageLabel(href);
+      sessionStorage.setItem('bmun-page-transition', destLabel);
+      showLabel(destLabel, function() {
+        window.location.href = href;
+      });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

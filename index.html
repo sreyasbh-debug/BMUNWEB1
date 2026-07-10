@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Official website for BMUN, Bhavans Model United Nations in Bahrain. Discover our councils, register for the conference, and get the latest updates.">
+    <meta name="keywords" content="BMUN, Bhavans MUN, Bhavans Bahrain MUN, Model United Nations, Bahrain MUN, BMUN 2026">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" href="bmunlogo.png" type="image/png">
+    <title>BMUN'26 | Bhavans Model United Nations</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <style>
+        :root {
+            --royal-dark: #0a0c14;
+            --royal-blue: #2563eb;
+            --royal-gold: #dfba48;
+            --parchment: #fdfaf2;
+            --ios-blur: blur(25px);
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--royal-dark);
+            color: var(--parchment);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .heading-font {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        /* ─── BLUE TINTED LOADER SCREEN OVERLAY ─── */
+        .pingpong-loader-overlay {
+            position: fixed;
+            z-index: 9999;
+            inset: 0;
+            background: linear-gradient(rgba(10, 25, 70, 0.92), rgba(6, 15, 45, 0.88)), url('scrolling thing PG 2 DEKH.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .pingpong-loader-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .loader-container {
+            color: white;
+            font-family: 'Anton', sans-serif;
+            perspective: 1000px;
+        }
+
+        .blue-text {
+            color: #60a5fa; 
+            text-shadow: 0 0 40px rgba(59, 130, 246, 0.6);
+        }
+
+        .loader-h1 {
+            text-transform: uppercase;
+            display: flex;
+            font-size: 90px; 
+            font-weight: 400; 
+            letter-spacing: 0.02em; 
+            margin: 0;
+        }
+
+        @media (min-width: 768px) {
+            .loader-h1 {
+                font-size: 160px;
+                letter-spacing: 0.04em; 
+            }
+        }
+
+        .char {
+            overflow: hidden;
+            position: relative;
+            height: 1.25em; 
+            display: inline-block;
+        }
+
+        .clone-text {
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .loader-overlay {
+            position: fixed;
+            z-index: 9998;
+            inset: 0;
+            background: var(--royal-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s ease;
+        }
+
+        /* ─── HEADER NAVIGATION MATRIX ─── */
+        .header-container {
+            position: fixed;
+            top: 24px;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 0 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .brand-left {
+            pointer-events: auto;
+            background: rgba(10, 12, 20, 0.4);
+            backdrop-filter: var(--ios-blur);
+            -webkit-backdrop-filter: var(--ios-blur);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 9999px;
+            padding: 10px 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .brand-logo {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+
+        .nav-right-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-pill-right {
+            pointer-events: auto;
+            background: rgba(10, 12, 20, 0.4);
+            backdrop-filter: var(--ios-blur);
+            -webkit-backdrop-filter: var(--ios-blur);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 9999px;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            height: 54px;
+        }
+
+        .nav-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 40px;
+            padding: 0 14px;
+            color: rgba(255, 255, 255, 0.7);
+            border-radius: 9999px;
+            text-decoration: none;
+            transition: gap 0.35s cubic-bezier(0.25, 1, 0.5, 1), padding 0.35s cubic-bezier(0.25, 1, 0.5, 1), color 0.2s ease, background-color 0.2s ease;
+            background: transparent;
+            border: 1px solid transparent;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: #ffffff;
+            padding: 0 18px;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-item i {
+            position: relative;
+            z-index: 2;
+            font-size: 1rem;
+        }
+
+        .nav-text {
+            position: relative;
+            z-index: 2;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.15rem;
+            letter-spacing: 0.04em;
+            max-width: 0;
+            opacity: 0;
+            white-space: nowrap;
+            transition: max-width 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease;
+        }
+
+        .nav-item:hover .nav-text, .nav-item.active .nav-text {
+            max-width: 120px;
+            opacity: 1;
+        }
+
+        .register-bubble {
+            pointer-events: auto;
+            position: relative;
+            background: rgba(37, 99, 235, 0.15);
+            backdrop-filter: var(--ios-blur);
+            -webkit-backdrop-filter: var(--ios-blur);
+            border: 1px solid rgba(37, 99, 235, 0.4);
+            border-radius: 9999px;
+            padding: 6px 36px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 8px 32px rgba(37, 99, 235, 0.15);
+            overflow: hidden;
+            transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .register-bubble::before {
+            content: '';
+            position: absolute;
+            top: var(--y, 50%);
+            left: var(--x, 50%);
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(37, 99, 235, 1) 0%, rgba(29, 78, 216, 0.8) 70%, transparent 100%);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s ease, height 0.5s ease;
+            z-index: 1;
+        }
+
+        .register-bubble:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .register-bubble:hover {
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 12px 40px rgba(37, 99, 235, 0.4);
+            transform: scale(1.02);
+        }
+
+        .register-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 0.06em;
+        }
+
+        .register-bubble:hover .register-content i {
+            transform: translateX(4px) scale(1.1);
+        }
+
+        .interactive-glass-tile {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .interactive-glass-tile:hover {
+            border-color: rgba(37, 99, 235, 0.35);
+            box-shadow: 0 30px 60px rgba(37, 99, 235, 0.18);
+        }
+
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .reveal-element.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1024px) {
+            .header-container { flex-direction: column; gap: 14px; top: 12px; padding: 0 16px; }
+            .brand-left { width: 100%; justify-content: center; }
+            .nav-right-wrapper { width: 100%; justify-content: center; flex-wrap: wrap; gap: 10px; }
+            .nav-pill-right { flex-grow: 1; justify-content: center; height: auto; padding: 6px; flex-wrap: wrap; }
+            .register-bubble { flex-grow: 1; height: 54px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader" class="loader-overlay hidden">
+        <div class="text-center animate-pulse">
+            <img src="bmunlogo.png" alt="BMUN Logo" class="w-16 h-16 mx-auto object-contain">
+        </div>
+    </div>
+
+    <!-- ─── INTEGRATED ROLLING TEXT LOADER CONTAINER ─── -->
+    <div id="pingpong-loader" class="pingpong-loader-overlay active">
+        <div class="loader-container">
+            <h1 class="loader-h1">
+                <span class="char">
+                    <div class="original-text">B</div>
+                    <div class="clone-text">B</div>
+                </span>
+                <span class="char">
+                    <div class="original-text">M</div>
+                    <div class="clone-text">M</div>
+                </span>
+                <span class="char">
+                    <div class="original-text">U</div>
+                    <div class="clone-text">U</div>
+                </span>
+                <span class="char">
+                    <div class="original-text">N</div>
+                    <div class="clone-text">N</div>
+                </span>
+                <span class="char">
+                    <div class="original-text">'</div>
+                    <div class="clone-text">'</div>
+                </span>
+                <span class="char blue-text">
+                    <div class="original-text">2</div>
+                    <div class="clone-text">2</div>
+                </span>
+                <span class="char blue-text">
+                    <div class="original-text">6</div>
+                    <div class="clone-text">6</div>
+                </span>
+            </h1>
+        </div>
+    </div>
+
+    <div class="header-container">
+        <div class="brand-left">
+            <img src="./images/BMUN'25 Logo.png" alt="BMUN Logo" class="brand-logo">
+            <span class="heading-font text-2xl font-black tracking-wider text-white">BMUN'26</span>
+        </div>
+        
+        <div class="nav-right-wrapper">
+            <div class="nav-pill-right">
+                <a href="index.html" onclick="scrollToTop(); return false;" class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span class="nav-text">HOME</span>
+                </a>
+                <a href="COUNCILS1.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span class="nav-text">COUNCILS</span>
+                </a>
+                <a href="INFORMATION1.html" class="nav-item">
+                    <i class="fas fa-info-circle"></i>
+                    <span class="nav-text">INFORMATION</span>
+                </a>
+                <a href="GALLERY.html" class="nav-item">
+                    <i class="fas fa-images"></i>
+                    <span class="nav-text">GALLERY</span>
+                </a>
+            </div>
+
+            <a href="REGISTER1.html" class="register-bubble" id="magnetic-reg-btn">
+                <div class="register-content">
+                    <span>REGISTER</span>
+                    <i class="fas fa-arrow-right-to-bracket"></i>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-36 lg:pt-20">
+        <div class="absolute inset-0 bg-blue-600/20 z-[1] pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0a0c14]/40 via-[#0a0c14]/65 to-[#0a0c14] z-10 pointer-events-none"></div>
+        
+        <div class="container mx-auto px-6 z-20 text-center relative">
+            <div class="w-28 h-28 md:w-32 h-32 mx-auto rounded-full flex items-center justify-center mb-6 overflow-hidden bg-blue-600/10 backdrop-blur-md border border-white/10 shadow-[0_0_40px_rgba(37,99,235,0.2)]">
+                <img src="bmunlogo.png" alt="BMUN Crest" class="w-full h-full object-contain p-4">
+            </div>
+            
+            <h1 class="heading-font text-7xl md:text-9xl font-extrabold text-white tracking-tight leading-none mb-2">BMUN'26</h1>
+            <p class="heading-font text-2xl md:text-3xl text-gray-200 tracking-wider mb-4">Bhavans Model United Nations</p>
+            
+            <div id="bmun-countdown" class="heading-font text-xl md:text-2xl text-blue-500 font-bold tracking-widest">
+                <span class="days">00</span>D : <span class="hours">00</span>H : <span class="minutes">00</span>M : <span class="seconds">00</span>S
+            </div>
+            
+            <div class="mt-12 flex justify-center">
+                <a href="#theme" class="text-white/40 hover:text-white text-xl transition-colors duration-200">
+                    <i class="fas fa-chevron-down animate-bounce"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="theme" class="py-28 relative bg-[#0a0c14] overflow-hidden">
+        <div class="container mx-auto px-6 max-w-6xl relative z-10">
+            <div class="interactive-glass-tile p-8 md:p-14 reveal-element tilt-target">
+                <div class="tile-internal-3d grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <span class="heading-font text-xl text-blue-500 font-bold tracking-widest block">CONFERENCE GRAND THEME</span>
+                        <h2 class="heading-font text-5xl md:text-7xl font-bold text-white leading-none">The Weight of Crowns</h2>
+                        <p class="text-lg italic text-gray-300 font-light tracking-wide">"With great power comes great responsibility."</p>
+                        <div class="space-y-4 text-gray-400 font-light text-sm md:text-base leading-relaxed">
+                            <p>Sovereignty is not merely an asset of privilege, but an absolute structural burden. As modern history approaches volatile friction points across humanitarian, macroeconomic, and systemic borders, leadership demands supreme composure over self-interest.</p>
+                            <p>At BMUN'26, delegates will navigate highly complex simulated structural environments where every declaration creates ripples. Step into the arena of leadership, analyze your leverage metrics carefully, and carry the burden of decisions that rewrite global systems.</p>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative max-w-sm w-full rounded-xl overflow-hidden border border-white/10 shadow-xl bg-black/40 p-2">
+                            <img src="WhatsApp Image 2026-06-23 at 4.22.37 PM.jpg" alt="Conference Image" class="w-full h-auto rounded-lg object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-28 bg-[#07080e] relative overflow-hidden border-t border-white/5">
+        <div class="container mx-auto px-6 max-w-6xl relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-5xl md:text-6xl font-bold text-white tracking-tight">Frequently Asked Questions</h2>
+                <p class="text-sm text-gray-400 font-light mt-2">Get answers to the core procedural and operational parameters of our assembly.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch mb-16">
+                <div class="interactive-glass-tile p-8 flex flex-col justify-between tilt-target reveal-element">
+                    <div class="tile-internal-3d space-y-4">
+                        <h3 class="heading-font text-2xl md:text-3xl font-bold text-white tracking-wide border-b border-white/10 pb-3">Why participate in BMUN?</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed font-light">BMUN offers a unique opportunity to develop essential skills such as public speaking, negotiation, and leadership, all while deepening your understanding of pressing global issues.</p>
+                    </div>
+                </div>
+
+                <div class="interactive-glass-tile p-8 flex flex-col justify-between tilt-target reveal-element">
+                    <div class="tile-internal-3d space-y-4">
+                        <h3 class="heading-font text-2xl md:text-3xl font-bold text-white tracking-wide border-b border-white/10 pb-3">Eligibility & Standards</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed font-light">School and Grades 7–12 from all other institutions. We seek participants who demonstrate a strong commitment to diplomacy, critical thinking, and global awareness.</p>
+                    </div>
+                </div>
+
+                <div class="interactive-glass-tile p-8 flex flex-col justify-between tilt-target reveal-element">
+                    <div class="tile-internal-3d space-y-4">
+                        <h3 class="heading-font text-2xl md:text-3xl font-bold text-white tracking-wide border-b border-white/10 pb-3">What is the dress code?</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed font-light">The dress code is formal and professional. Suits with a collared shirt and tie for males, and formal dresses, suits, or blazers with trousers for females.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center space-y-4 reveal-element">
+                <p class="text-lg text-gray-300 font-medium">Have more questions?</p>
+                <a href="INFORMATIONS.html" class="inline-flex items-center gap-3 px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-full text-sm font-semibold tracking-wide transition-all shadow-[0_0_30px_rgba(37,99,235,0.3)] hover:scale-105">
+                    Visit the Information Tab <i class="fas fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 bg-[#0a0c14] relative overflow-hidden border-t border-white/5">
+        <div class="container mx-auto px-6 max-w-6xl relative z-10">
+            <div class="interactive-glass-tile p-10 md:p-14 tilt-target mb-10">
+                <div class="tile-internal-3d grid grid-cols-1 md:grid-cols-3 gap-12 text-left">
+                    <div class="space-y-4">
+                        <h4 class="heading-font text-2xl font-bold text-white tracking-wider border-b border-white/10 pb-2">Navigation</h4>
+                        <ul class="grid grid-cols-2 gap-2 text-sm text-gray-400 font-light">
+                            <li><a href="INDEX.html" onclick="scrollToTop(); return false;" class="hover:text-blue-500 transition-colors">Home</a></li>
+                            <li><a href="./resources" class="hover:text-blue-500 transition-colors">Resources</a></li>
+                            <li><a href="COUNCILSUPDATED2.html" class="hover:text-blue-500 transition-colors">Councils</a></li>
+                            <li><a href="./secretariat" class="hover:text-blue-500 transition-colors">Secretariat</a></li>
+                            <li><a href="#faq" class="hover:text-blue-500 transition-colors">Contact</a></li>
+                            <li><a href="REGISTERUPDATED2.html" class="hover:text-blue-500 transition-colors">Register</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h4 class="heading-font text-2xl font-bold text-white tracking-wider border-b border-white/10 pb-2">Location</h4>
+                        <div class="text-sm text-gray-400 font-light space-y-1.5 leading-relaxed">
+                            <p class="text-white font-medium">Bahrain Indian School</p>
+                            <p>Building Number 109, Road 7307, Block 473, Abu Saiba, Kingdom of Bahrain</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h4 class="heading-font text-2xl font-bold text-white tracking-wider border-b border-white/10 pb-2">Contact Us</h4>
+                        <ul class="text-sm text-gray-400 font-light space-y-3">
+                            <li class="flex items-center gap-3"><i class="fas fa-envelope text-blue-500 w-4"></i><a href="mailto:contact@bmunbh.com" class="hover:text-white transition-colors">contact@bmunbh.com</a></li>
+                            <li class="flex items-center gap-3"><i class="fab fa-instagram text-blue-500 w-4"></i><a href="https://instagram.com/bmun.bis" target="_blank" class="hover:text-white transition-colors">@bmun.bis</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interactive-glass-tile p-6 text-center tilt-target">
+                <div class="tile-internal-3d flex flex-col items-center justify-center space-y-2">
+                    <p class="heading-font text-2xl font-bold tracking-wider text-white">BMUN'26</p>
+                    <p class="text-xs text-gray-400 font-light">Powered by Sreyas Sreevalsan</p>
+                    <p class="text-[10px] text-gray-500 uppercase tracking-widest mt-1">© 2026 BMUN. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // ─── ROLLING TEXT LOADER ENGINE ───
+            const repeat = 6;
+            const tl = gsap.timeline({ paused: true });
+            const chars = document.querySelectorAll('.char');
+            const pingpongLoader = document.getElementById('pingpong-loader');
+            
+            chars.forEach((char, i) => {
+                const original = char.querySelector('.original-text');
+                const clone = char.querySelector('.clone-text');
+                
+                gsap.set(clone, { yPercent: i % 2 === 0 ? -100 : 100 });
+                
+                let roll = gsap.to([original, clone], {
+                    repeat: repeat,
+                    ease: "none",
+                    yPercent: i % 2 === 0 ? "+=100" : "-=100",
+                    duration: 0.8
+                });
+                tl.add(roll, 0);
+            });
+            
+            gsap.to(tl, { 
+                progress: 1, 
+                duration: 3.5, 
+                ease: "power4.inOut",
+                onComplete: function() {
+                    if (pingpongLoader) {
+                        pingpongLoader.style.opacity = '0';
+                        setTimeout(function() {
+                            pingpongLoader.classList.remove('active');
+                            initScrollReveal();
+                            initTilesTiltAnimation();
+                            initRegisterCursorTracker();
+                        }, 400);
+                    }
+                }
+            });
+
+            initPageTransitionLoader();
+        });
+
+        function initPageTransitionLoader() {
+            const pingpongLoader = document.getElementById('pingpong-loader');
+            if (!pingpongLoader) return;
+
+            document.querySelectorAll('a[href]').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (!href || href.startsWith('#') || link.target === '_blank') return;
+
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    pingpongLoader.classList.add('active');
+                    setTimeout(function() { window.location.href = href; }, 350);
+                });
+            });
+        }
+
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+        function initRegisterCursorTracker() {
+            const regBtn = document.getElementById('magnetic-reg-btn');
+            if (!regBtn) return;
+            regBtn.addEventListener('mousemove', function(e) {
+                const rect = regBtn.getBoundingClientRect();
+                regBtn.style.setProperty('--x', `${e.clientX - rect.left}px`);
+                regBtn.style.setProperty('--y', `${e.clientY - rect.top}px`);
+            });
+        }
+
+        function initTilesTiltAnimation() {
+            document.querySelectorAll('.tilt-target').forEach(tile => {
+                tile.addEventListener('mousemove', function(e) {
+                    const rect = tile.getBoundingClientRect();
+                    const rotateX = ((rect.height / 2) - (e.clientY - rect.top)) / 15; 
+                    const rotateY = ((e.clientX - rect.left) - (rect.width / 2)) / 25;
+                    tile.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                });
+                tile.addEventListener('mouseleave', function() {
+                    tile.style.transform = 'rotateX(0deg) rotateY(0deg)';
+                });
+            });
+        }
+
+        function initScrollReveal() {
+            const targets = document.querySelectorAll('.reveal-element');
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.05 });
+            targets.forEach(target => observer.observe(target));
+        }
+
+        function updateCountdown() {
+            const difference = Date.UTC(2026, 9, 15, 5, 0, 0) - new Date().getTime();
+            if (difference < 0) {
+                if (document.getElementById('bmun-countdown')) {
+                    document.getElementById('bmun-countdown').innerHTML = 'THE ASSEMBLY HAS CONVENED';
+                }
+                return;
+            }
+            modifyElementText('.days', Math.floor(difference / 86400000));
+            modifyElementText('.hours', Math.floor((difference % 86400000) / 3600000));
+            modifyElementText('.minutes', Math.floor((difference % 3600000) / 60000));
+            modifyElementText('.seconds', Math.floor((difference % 60000) / 1000));
+        }
+
+        function modifyElementText(selector, value) {
+            const el = document.querySelector(selector);
+            if (el) el.textContent = value.toString().padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMUN'26 — FAQ & Info</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Lato:wght@300;400;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+  /* ===================== GLOBAL & BASE VARIABLES ===================== */
+  :root{
+    --bg: #05070D;
+    --bg-panel: rgba(10, 13, 22, 0.85);
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.16);
+    --text: #F4F5F7;
+    --text-dim: #8B909C;
+    --text-faint: #565B67;
+    --accent: #4A8CFF;
+    --accent-dim: rgba(74,140,255,0.12);
+    --accent-line: rgba(74,140,255,0.45);
+    --ios-blur: blur(20px);
+    --header-offset: 160px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lato', sans-serif;
+    min-height:100vh;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  .wrap{ position:relative; z-index:1; max-width:1280px; margin:0 auto; padding:40px 40px 60px; }
+
+  /* ─── BACKGROUND MESH & GLOW ─── */
+  #interconnected-pattern {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.35;
+  }
+
+  .bg-glow{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background:
+      radial-gradient(1100px 600px at 15% -10%, rgba(74,140,255,0.15), transparent 60%),
+      radial-gradient(900px 500px at 90% 80%, rgba(74,140,255,0.08), transparent 60%);
+  }
+
+  /* ===================== INTER-PAGE TEXT TRANSITION ===================== */
+  .page-text-transition-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99998;
+    background: #070b12;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+  }
+  .page-text-transition-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .page-text-transition-label {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(42px, 10vw, 108px);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--text);
+    transform: translateY(30px);
+    opacity: 0;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  }
+  .page-text-transition-overlay.show-label .page-text-transition-label {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .page-text-transition-overlay.exit .page-text-transition-label {
+    transform: translateY(-20px);
+    opacity: 0;
+    transition-duration: 0.3s;
+  }
+
+  /* ===================== HEADER & NAVIGATION ===================== */
+  .header-container {
+      position: fixed;
+      top: 24px;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 0 4%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+  }
+
+  .brand-left {
+      pointer-events: auto;
+      background: rgba(10, 12, 20, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 9999px;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  .brand-logo {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+  }
+
+  .logo { font-family: 'Anton', sans-serif; font-size: 20px; letter-spacing: 0.08em; color: var(--text); cursor: pointer; text-decoration: none; }
+
+  .nav-right-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+  }
+
+  .nav-pill-right {
+      pointer-events: auto;
+      background: rgba(10, 12, 20, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 9999px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      height: 54px;
+  }
+
+  .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 14px;
+      color: rgba(255, 255, 255, 0.7);
+      border-radius: 9999px;
+      text-decoration: none;
+      transition: gap 0.35s cubic-bezier(0.25, 1, 0.5, 1), padding 0.35s cubic-bezier(0.25, 1, 0.5, 1), color 0.2s ease, background-color 0.2s ease;
+      background: transparent;
+      border: 1px solid transparent;
+  }
+
+  .nav-item:hover, .nav-item.active, .dropdown-parent:hover .nav-item {
+      color: #ffffff;
+      padding: 0 18px;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.05);
+  }
+
+  .nav-item i {
+      position: relative;
+      z-index: 2;
+      font-size: 1rem;
+      transition: transform 0.3s ease;
+  }
+
+  .nav-text {
+      position: relative;
+      z-index: 2;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      max-width: 0;
+      opacity: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: max-width 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease;
+  }
+
+  .nav-item:hover .nav-text, .nav-item.active .nav-text, .dropdown-parent:hover .nav-item .nav-text {
+      max-width: 120px;
+      opacity: 1;
+  }
+
+  /* ─── REGISTER BUBBLE ─── */
+  .register-bubble {
+      pointer-events: auto;
+      position: relative;
+      background: rgba(37, 99, 235, 0.15);
+      border: 1px solid rgba(37, 99, 235, 0.4);
+      border-radius: 9999px;
+      padding: 6px 36px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 8px 32px rgba(37, 99, 235, 0.15);
+      overflow: hidden;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s ease;
+  }
+
+  .register-bubble::before {
+      content: '';
+      position: absolute;
+      top: var(--y, 50%);
+      left: var(--x, 50%);
+      width: 0;
+      height: 0;
+      background: radial-gradient(circle, rgba(37, 99, 235, 1) 0%, rgba(29, 78, 216, 0.8) 70%, transparent 100%);
+      transform: translate(-50%, -50%);
+      transition: width 0.5s ease, height 0.5s ease;
+      z-index: 1;
+      pointer-events: none;
+  }
+
+  .register-bubble:hover::before {
+      width: 300px;
+      height: 300px;
+  }
+
+  .register-bubble:hover {
+      border-color: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 12px 40px rgba(37, 99, 235, 0.4);
+      transform: scale(1.02);
+  }
+
+  .register-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.06em;
+  }
+
+  .register-content i {
+      font-size: 1rem;
+      transition: transform 0.3s ease;
+  }
+
+  .register-bubble:hover .register-content i {
+      transform: translateX(4px) scale(1.1);
+  }
+
+  /* ===================== HERO SECTION ===================== */
+  .hero { 
+    padding: 80px 40px; 
+    margin-top: 20px;
+    background: linear-gradient(135deg, rgba(74, 140, 255, 0.05) 0%, transparent 70%);
+    border: 0.5px solid var(--border);
+    border-radius: 24px;
+  }
+
+  .photo-hero{
+    position:relative;
+    min-height:100vh;
+    margin-top:0;
+    padding:var(--header-offset, 160px) 24px 60px;
+    border-radius:0 0 32px 32px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+      linear-gradient(180deg, rgba(5,7,13,0.55) 0%, rgba(5,7,13,0.55) 55%, var(--bg) 100%),
+      linear-gradient(rgba(5,7,13,0.35), rgba(5,7,13,0.55)),
+      url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+  }
+  
+  .eyebrow{ font-family:'Lato', sans-serif; font-size:clamp(11px, 1.5vw, 13px); font-weight:700; letter-spacing:0.35em; color: var(--accent); text-transform:uppercase; margin-bottom:12px; opacity:0.9; }
+  h1.display{ font-family:'Anton', sans-serif; font-size:clamp(52px, 8.5vw, 115px); line-height:0.95; letter-spacing:0.02em; text-transform:uppercase; margin-bottom:16px; }
+  .subtext{ font-family:'Lato', sans-serif; font-weight:300; font-size:clamp(14px, 2vw, 16px); color: var(--text-dim); max-width:520px; line-height:1.6; }
+
+  .photo-hero .eyebrow{ color: var(--accent); }
+  .photo-hero .subtext{ max-width:640px; margin:0 auto 34px; color: rgba(244,245,247,0.8); }
+  
+  .hero-btn-row{ display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-bottom:46px; }
+  .hero-btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;
+    padding:15px 30px; border-radius:9999px; text-decoration:none; cursor:pointer;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .hero-btn.solid{ background: var(--text); color:#05070D; border:1px solid var(--text); }
+  .hero-btn.solid:hover{ transform: translateY(-2px); background:#dfe4ee; }
+  .hero-btn.outline{ background: rgba(255,255,255,0.05); color: var(--text); border:1px solid var(--border-strong); backdrop-filter: blur(6px); }
+  .hero-btn.outline:hover{ transform: translateY(-2px); border-color: var(--accent-line); }
+  
+  .hero-scroll-cue{ color: rgba(244,245,247,0.5); font-size:20px; animation: heroBounce 2s ease-in-out infinite; text-decoration:none; }
+  @keyframes heroBounce{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(6px); } }
+
+  /* ─── TOPIC STRIP ─── */
+  .topic-strip{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns: repeat(4, 1fr);
+    gap:0; margin-top:40px;
+    border-radius:24px; border:0.5px solid var(--border);
+    background: var(--bg-panel); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    overflow:hidden;
+  }
+  .topic-item{
+    display:flex; flex-direction:column; align-items:center; gap:14px;
+    padding:36px 20px; text-align:center;
+    border-right:0.5px solid var(--border);
+    text-decoration:none; color:inherit;
+    transition: background 0.25s ease;
+  }
+  .topic-item:last-child{ border-right:none; }
+  .topic-item:hover{ background: rgba(74,140,255,0.06); }
+  .topic-item .topic-icon{ width:34px; height:34px; color: var(--accent); }
+  .topic-item .topic-icon svg{ width:100%; height:100%; }
+  .topic-item .topic-label{ font-family:'Anton', sans-serif; font-size:14px; letter-spacing:0.03em; text-transform:uppercase; }
+
+  /* ===================== FAQ SECTION ===================== */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 40px;
+    margin-top: 40px;
+    border-radius: 24px;
+    border: 0.5px solid var(--border);
+    background: linear-gradient(180deg, rgba(10, 13, 22, 0.3) 0%, rgba(5, 7, 13, 0.6) 100%);
+  }
+  .card{
+    background: var(--bg-panel);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border:0.5px solid var(--border);
+    border-radius:12px;
+    padding:28px;
+    cursor:pointer;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{ content:""; position:absolute; top:0; left:0; right:0; height:2px; background: var(--accent); transform: scaleX(0); transform-origin:left; transition: transform 0.35s ease; }
+  .card:hover{ border-color: var(--border-strong); background: rgba(15, 20, 35, 0.8); }
+  .card.open{ border-color: var(--accent-line); background: linear-gradient(180deg, rgba(74,140,255,0.08), rgba(10, 13, 22, 0.9) 40%); box-shadow: 0 0 0 1px var(--accent-dim), 0 20px 40px -20px rgba(74,140,255,0.25); }
+  .card.open::before{ transform: scaleX(1); }
+  .card-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+  .card-meta { flex:1; min-width:0; }
+  .card-num{ font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:600; letter-spacing:0.14em; color: var(--text-faint); text-transform:uppercase; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+  .card.open .card-num{ color: var(--accent); }
+  .card-icon{ width:18px; height:18px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .card-icon svg{ width:100%; height:100%; }
+  h3.question{ font-family:'Anton', sans-serif; font-size:22px; line-height:1.05; letter-spacing:0.01em; text-transform:uppercase; margin-bottom:14px; }
+  .toggle{ font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color: var(--text-dim); display:flex; align-items:center; gap:6px; flex-shrink:0; white-space:nowrap; }
+  .card.open .toggle{ color: var(--accent); }
+  .toggle .arrow{ transition: transform 0.3s ease; display:inline-block; }
+  .card.open .toggle .arrow{ transform: rotate(180deg); }
+  .answer-wrap{ display:grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s ease; }
+  .card.open .answer-wrap{ grid-template-rows: 1fr; }
+  .answer-inner{ overflow:hidden; }
+  .answer{ font-size:14.5px; line-height:1.65; color: var(--text-dim); padding-top:18px; margin-top:18px; border-top:0.5px solid var(--border); }
+
+  /* ===================== BENEFITS MATRIX ===================== */
+  .benefits { 
+    padding: 60px 40px; 
+    margin-top: 60px;
+    border-radius: 24px;
+    border: 0.5px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    background: #060913;
+  }
+  
+  .benefits-map-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.22;
+    mix-blend-mode: screen;
+    background-repeat: no-repeat;
+    background-position: center 30%;
+    background-size: 85% auto;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 500'%3E%3Cstyle%3E.m%7Bfill:%234A8CFF;%7D%3Cstyle%3E%3Cg class='m'%3E%3Cpath d='M150,120 h4 v4 h-4 z M160,115 h4 v4 h-4 z M170,110 h4 v4 h-4 z M155,130 h4 v4 h-4 z M165,135 h4 v4 h-4 z M140,150 h4 v4 h-4 z M145,165 h4 v4 h-4 z M150,180 h4 v4 h-4 z M160,195 h4 v4 h-4 z M170,210 h4 v4 h-4 z M180,230 h4 v4 h-4 z M190,250 h4 v4 h-4 z M195,270 h4 v4 h-4 z M200,290 h4 v4 h-4 z M205,310 h4 v4 h-4 z M215,330 h4 v4 h-4 z M225,350 h4 v4 h-4 z M230,370 h4 v4 h-4 z'/%3E%3Cpath d='M420,150 h4 v4 h-4 z M430,140 h4 v4 h-4 z M445,135 h4 v4 h-4 z M460,130 h4 v4 h-4 z M475,135 h4 v4 h-4 z M490,140 h4 v4 h-4 z M505,130 h4 v4 h-4 z M520,125 h4 v4 h-4 z M535,135 h4 v4 h-4 z M550,140 h4 v4 h-4 z M440,160 h4 v4 h-4 z M455,170 h4 v4 h-4 z M470,175 h4 v4 h-4 z M485,180 h4 v4 h-4 z M500,170 h4 v4 h-4 z M515,165 h4 v4 h-4 z M530,175 h4 v4 h-4 z M545,185 h4 v4 h-4 z M560,170 h4 v4 h-4 z M575,165 h4 v4 h-4 z M465,200 h4 v4 h-4 z M480,210 h4 v4 h-4 z M495,215 h4 v4 h-4 z M510,220 h4 v4 h-4 z M525,205 h4 v4 h-4 z M540,200 h4 v4 h-4 z M555,210 h4 v4 h-4 z M570,225 h4 v4 h-4 z M585,215 h4 v4 h-4 z M600,200 h4 v4 h-4 z M480,240 h4 v4 h-4 z M495,250 h4 v4 h-4 z M510,255 h4 v4 h-4 z M525,260 h4 v4 h-4 z M540,245 h4 v4 h-4 z M555,235 h4 v4 h-4 z M570,245 h4 v4 h-4 z M515,285 h4 v4 h-4 z M530,295 h4 v4 h-4 z M545,300 h4 v4 h-4 z M560,290 h4 v4 h-4 z M535,330 h4 v4 h-4 z M550,340 h4 v4 h-4 z M545,370 h4 v4 h-4 z M555,390 h4 v4 h-4 z'/%3E%3Cpath d='M620,160 h4 v4 h-4 z M635,150 h4 v4 h-4 z M650,145 h4 v4 h-4 z M665,140 h4 v4 h-4 z M680,135 h4 v4 h-4 z M695,145 h4 v4 h-4 z M710,150 h4 v4 h-4 z M725,140 h4 v4 h-4 z M740,135 h4 v4 h-4 z M755,145 h4 v4 h-4 z M770,155 h4 v4 h-4 z M785,150 h4 v4 h-4 z M800,140 h4 v4 h-4 z M815,135 h4 v4 h-4 z M830,145 h4 v4 h-4 z M640,185 h4 v4 h-4 z M655,190 h4 v4 h-4 z M670,180 h4 v4 h-4 z M685,170 h4 v4 h-4 z M700,175 h4 v4 h-4 z M715,185 h4 v4 h-4 z M730,190 h4 v4 h-4 z Extracted text metrics path patterns... %3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .benefits-content { position: relative; z-index: 2; }
+  .benefits-title{ font-family:'Bebas Neue', sans-serif; font-size:clamp(46px, 8vw, 96px); letter-spacing:0.02em; margin-bottom:44px; }
+  .benefits-grid{ display:grid; grid-template-columns: 1fr 2fr 1fr; gap:20px; align-items:stretch; }
+  .benefit-mid{ display:grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap:20px; }
+
+  .benefit-tile{
+    background: var(--bg-panel);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border:0.5px solid var(--border);
+    border-radius: 16px; 
+    padding:26px;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    min-height:190px;
+    transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+  }
+  .benefit-tile::before{ content:""; position:absolute; top:0; left:0; width:2px; height:100%; background: var(--accent); transform: scaleY(0); transform-origin:top; transition: transform 0.35s ease; }
+  .benefit-tile:hover{ border-color: var(--border-strong); background: linear-gradient(180deg, rgba(74,140,255,0.08), rgba(10, 13, 22, 0.95) 55%); transform: translateY(-3px); }
+  .benefit-tile:hover::before{ transform: scaleY(1); }
+  .benefit-tile.tall{ min-height:100%; justify-content:flex-end; padding:32px 28px; }
+  .benefit-num{ font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:600; letter-spacing:0.14em; color: var(--text-faint); text-transform:uppercase; }
+  .benefit-tile:hover .benefit-num{ color: var(--accent); }
+  .benefit-icon{ width:40px; height:40px; color: var(--accent); margin:14px 0 16px; }
+  .benefit-icon svg{ width:100%; height:100%; }
+  .benefit-tile.tall .benefit-icon{ width:64px; height:64px; margin:0 0 22px; }
+  .benefit-label{ font-family:'Anton', sans-serif; font-size:20px; line-height:1.08; letter-spacing:0.01em; text-transform:uppercase; }
+  .benefit-tile.tall .benefit-label{ font-size:26px; }
+
+  /* ===================== CONTACT SECTION ===================== */
+  .contact-section{ 
+    text-align: center; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    margin-top: 60px;
+    padding: 60px 40px;
+    border-radius: 24px;
+    border: 0.5px solid var(--border);
+    background: linear-gradient(180deg, rgba(5, 7, 13, 0.2) 0%, rgba(10, 13, 22, 0.6) 100%), radial-gradient(circle at 50% 0%, rgba(74, 140, 255, 0.06) 0%, transparent 50%);
+  }
+  .contact-heading{ font-family:'Anton', sans-serif; font-size:clamp(32px, 5vw, 64px); line-height:0.98; letter-spacing:0.01em; text-transform:uppercase; margin-bottom:32px; }
+  .contact-panel{ background: var(--bg-panel); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border:0.5px solid var(--border); border-radius:24px; padding:56px; position:relative; overflow:hidden; text-align: left; max-width: 900px; }
+  .contact-panel::before{ content:""; position:absolute; top:0; left:0; right:0; height:2px; background: var(--accent); }
+  .contact-body{ font-size:15.5px; line-height:1.8; color: var(--text-dim); max-width:680px; margin-bottom:36px; }
+  
+  .question-box{ display:flex; align-items:center; gap:12px; max-width:440px; background: rgba(255,255,255,0.02); border:0.5px solid var(--border); border-radius:4px; padding:16px 20px; transition: border-color 0.2s ease; }
+  .question-box:focus-within{ border-color: var(--accent-line); }
+  .question-box svg{ flex-shrink:0; color: var(--text-faint); width:16px; height:16px; }
+  .question-box input{ width:100%; background:transparent; border:none; outline:none; color: var(--text); font-family:'Lato', sans-serif; font-size:14px; }
+  .question-box input::placeholder{ color: var(--text-faint); }
+
+  /* ===================== EXACT IMAGE MATCHING FOOTER ===================== */
+  .bmun-footer {
+    padding: 80px 0 40px;
+    background: #0a0c14;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+  }
+
+  .footer-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .footer-glass-panel {
+    background: rgba(13, 16, 27, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    padding: 50px 60px;
+    margin-bottom: 24px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 60px;
+  }
+
+  .footer-column h4 {
+    font-family: 'Anton', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* Navigation Column Grid Style */
+  .footer-nav-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 20px;
+    list-style: none;
+  }
+
+  .footer-nav-links a {
+    color: #7b8191;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 300;
+    transition: color 0.2s ease;
+  }
+
+  .footer-nav-links a:hover {
+    color: #3b82f6;
+  }
+
+  /* Location Column Style */
+  .footer-location-title {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .footer-location-text {
+    color: #7b8191;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* Contact Column List Style */
+  .footer-contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .footer-contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 300;
+    color: #7b8191;
+  }
+
+  .footer-contact-list i {
+    color: #2563eb;
+    font-size: 14px;
+    width: 16px;
+    text-align: center;
+  }
+
+  .footer-contact-list a {
+    color: #7b8191;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .footer-contact-list a:hover {
+    color: #ffffff;
+  }
+
+  /* Bottom Glass Branding Banner */
+  .footer-bottom-panel {
+    background: rgba(13, 16, 27, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .footer-brand-title {
+    font-family: 'Anton', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: #ffffff;
+    letter-spacing: 0.06em;
+  }
+
+  .footer-power-text {
+    font-size: 12px;
+    font-weight: 300;
+    color: #7b8191;
+  }
+
+  .footer-copyright {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: #4b5263;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  /* ===================== MEDIA QUERIES ===================== */
+  @media (max-width: 990px){
+    .header-container { flex-direction: column; top: 12px; gap: 12px; padding: 0 16px; }
+    .brand-left { width: 100%; justify-content: center; }
+    .nav-right-wrapper { width: 100%; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .nav-pill-right { flex-grow: 1; height: auto; padding: 6px; flex-wrap: wrap; justify-content: center; border-radius: 24px; }
+    .register-bubble { flex-grow: 1; height: 54px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-glass-panel { padding: 40px 30px; }
+  }
+  @media (max-width: 860px){
+    .wrap{ padding:30px 20px 40px; }
+    .topic-strip{ grid-template-columns: repeat(2, 1fr); }
+    .topic-item{ border-bottom:0.5px solid var(--border); }
+    .grid{ grid-template-columns: 1fr; padding: 20px; }
+    .hero, .benefits, .contact-section { padding: 40px 20px; }
+    .benefits-grid{ grid-template-columns: 1fr; }
+    .benefit-mid{ grid-template-columns: 1fr 1fr; }
+    .benefit-tile.tall{ min-height:180px; justify-content:flex-end; }
+  }
+  @media (max-width: 520px){
+    .benefit-mid{ grid-template-columns: 1fr; }
+    .contact-panel { padding: 30px 20px; }
+  }
+
+  @media (max-width: 720px){
+    h1.display{ font-size: clamp(42px, 13vw, 72px); }
+  }
+
+  /* ─── SHORT VIEWPORTS ─── */
+  @media (max-height: 700px){
+    .photo-hero{ padding-bottom:36px; }
+    h1.display{ font-size: clamp(38px, 8vw, 76px); }
+    .subtext{ font-size:14px; }
+    .hero-btn-row{ margin-bottom:24px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="interconnected-pattern"></canvas>
+<div class="bg-glow"></div>
+
+<div id="page-text-transition" class="page-text-transition-overlay" aria-hidden="true">
+  <div class="page-text-transition-label" id="page-text-transition-label"></div>
+</div>
+
+<header class="header-container">
+  <div class="brand-left">
+    <a href="index.html" class="logo">
+      <img src="./images/BMUN'25 Logo.png" alt="BMUN Logo" class="brand-logo">
+      BMUN'26
+    </a>
+  </div>
+  
+  <div class="nav-right-wrapper">
+    <nav class="nav-pill-right">
+      <a href="index.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span class="nav-text">HOME</span>
+      </a>
+      
+      <a href="COUNCILS1.html" class="nav-item">
+        <i class="fas fa-users"></i>
+        <span class="nav-text">COUNCILS</span>
+      </a>
+      
+      <a href="INFORMATION1.html" class="nav-item active">
+        <i class="fas fa-info-circle"></i>
+        <span class="nav-text">INFORMATION</span>
+      </a>
+      
+      <a href="GALLERY.html" class="nav-item">
+        <i class="fas fa-images"></i>
+        <span class="nav-text">GALLERY</span>
+      </a>
+    </nav>
+    
+    <a href="REGISTER1.html" class="register-bubble" id="reg-btn">
+      <div class="register-content">REGISTER <i class="fas fa-arrow-right-to-bracket"></i></div>
+    </a>
+  </div>
+</header>
+
+<section class="photo-hero" id="info-top">
+  <div class="eyebrow">BMUN briefing // frequently asked</div>
+  <h1 class="display">Information</h1>
+  <p class="subtext">Explore Essential Details: Itinerary, Dress Code, and Rules of Procedure.</p>
+  <div class="hero-btn-row">
+    <a href="REGISTER1.html" class="hero-btn solid">Register</a>
+    <a href="#contact-section" class="hero-btn outline">Contact Us</a>
+  </div>
+  <a href="#topics" class="hero-scroll-cue"><i class="fas fa-chevron-down"></i></a>
+</section>
+
+<div class="wrap">
+  <div class="topic-strip" id="topics">
+    <a href="#grid" class="topic-item">
+      <div class="topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10 12 4l10 6"/><path d="M4 10v11M20 10v11M9 10v11M15 10v11"/><path d="M3 21h18"/></svg></div>
+      <div class="topic-label">Allocations</div>
+    </a>
+    <a href="#grid" class="topic-item">
+      <div class="topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M9 12h6M9 16h6M9 8h2"/></svg></div>
+      <div class="topic-label">Rules of Procedure</div>
+    </a>
+    <a href="#grid" class="topic-item">
+      <div class="topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></div>
+      <div class="topic-label">Itinerary</div>
+    </a>
+    <a href="#grid" class="topic-item">
+      <div class="topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6l1 3-1.5 1.5L18 20H6l3.5-12.5L8 6z"/><path d="M9 3c0 1.5 1.3 2.5 3 2.5S15 4.5 15 3"/></svg></div>
+      <div class="topic-label">Dress Code</div>
+    </a>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="benefits">
+    <div class="benefits-map-bg"></div>
+    <div class="benefits-content">
+      <div class="eyebrow">BMUN briefing // beyond the podium</div>
+      <h2 class="display benefits-title">What's In It<br>For You?</h2>
+
+      <div class="benefits-grid">
+        <div class="benefit-tile tall">
+          <div class="benefit-num">01 // LEADERSHIP</div>
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8.5 7 11l5-6.5L17 11l4-2.5-1.6 9.5H4.6L3 8.5z"/><path d="M6 20h12"/></svg>
+          </div>
+          <div class="benefit-label">Develop<br>Leadership Skills</div>
+        </div>
+
+        <div class="benefit-mid">
+          <div class="benefit-tile">
+            <div class="benefit-num">02 // SPEAKING</div>
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4M8.5 22h7"/></svg>
+            </div>
+            <div class="benefit-label">Enhance<br>Public Speaking</div>
+          </div>
+
+          <div class="benefit-tile">
+            <div class="benefit-num">03 // DEBATE</div>
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H9l-3 3v-3H5a2 2 0 0 1-2-2V6z"/><path d="M12 10h6a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-1v3l-3-3h-3"/></svg>
+            </div>
+            <div class="benefit-label">Build<br>Debate Skills</div>
+          </div>
+
+          <div class="benefit-tile">
+            <div class="benefit-num">04 // THINKING</div>
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21.5h4"/><path d="M12 2a6.5 6.5 0 0 0-4 11.6c.7.6 1.2 1.5 1.2 2.4h5.6c0-.9.5-1.8 1.2-2.4A6.5 6.5 0 0 0 12 2z"/></svg>
+            </div>
+            <div class="benefit-label">Critical<br>Thinking</div>
+          </div>
+
+          <div class="benefit-tile">
+            <div class="benefit-num">05 // NETWORK</div>
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="5.5" r="2.2"/><circle cx="19" cy="5.5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19.5" r="2.2"/><path d="M6.7 6.8 10.2 10.7M17.3 6.8 13.8 10.7M12 14.2v3"/></svg>
+            </div>
+            <div class="benefit-label">Grow Your<br>Global Network</div>
+          </div>
+        </div>
+
+        <div class="benefit-tile tall">
+          <div class="benefit-num">06 // AWARENESS</div>
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 6.2 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-6.2-3.8-9s1.3-6.3 3.8-9z"/><path d="M4.4 7.5c2.1 1.3 4.9 2 7.6 2s5.5-.7 7.6-2M4.4 16.5c2.1-1.3 4.9-2 7.6-2s5.5.7 7.6 2"/></svg>
+          </div>
+          <div class="benefit-label">Learn About<br>Global Issues</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact-section">
+    <h2 class="contact-heading">Do You Have Any Questions For Us?</h2>
+    <div class="contact-panel">
+      <p class="contact-body">If you have any questions, you may contact us directly and a member of the BMUN'26 secretariat will get back to you. Drop your question below and we'll follow up by email as soon as possible.</p>
+      <div class="question-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9 6-9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
+        <input type="text" placeholder="Write your question" />
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="bmun-footer">
+  <div class="footer-container">
+    
+    <div class="footer-glass-panel">
+      <div class="footer-grid">
+        
+        <div class="footer-column">
+          <h4>Navigation</h4>
+          <ul class="footer-nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="COUNCILS1.html">Councils</a></li>
+            <li><a href="secretariat.html">Secretariat</a></li>
+            <li><a href="#contact-section">Contact</a></li>
+            <li><a href="REGISTER1.html">Register</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Location</h4>
+          <div class="footer-location-title">Bahrain Indian School</div>
+          <p class="footer-location-text">Building Number 109, Road 7307, Block 473, Abu Saiba, Kingdom of Bahrain</p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Contact Us</h4>
+          <ul class="footer-contact-list">
+            <li>
+              <i class="fas fa-envelope"></i>
+              <a href="mailto:contact@bmunbh.com">contact@bmunbh.com</a>
+            </li>
+            <li>
+              <i class="fab fa-instagram"></i>
+              <a href="https://instagram.com/bmun.bis" target="_blank">@bmun.bis</a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom-panel">
+      <p class="footer-brand-title">BMUN'26</p>
+      <p class="footer-power-text">Powered by Sreyas Sreevalsan</p>
+      <p class="footer-copyright">© 2026 BMUN. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+// ─── DYNAMIC HEADER CLEARANCE ───
+(function () {
+  var header = document.querySelector('.header-container');
+  var root = document.documentElement;
+  if (!header) return;
+
+  function updateHeaderOffset() {
+    var rect = header.getBoundingClientRect();
+    var buffer = window.innerWidth <= 860 ? 28 : 44;
+    var offset = Math.max(rect.bottom, 0) + buffer;
+    root.style.setProperty('--header-offset', offset + 'px');
+  }
+
+  updateHeaderOffset();
+  window.addEventListener('resize', updateHeaderOffset);
+  window.addEventListener('orientationchange', updateHeaderOffset);
+  window.addEventListener('load', updateHeaderOffset);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateHeaderOffset);
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(updateHeaderOffset).observe(header);
+  }
+})();
+
+// ─── BACKGROUND MESH STRUCTURAL SCRIPT ───
+const canvas = document.getElementById('interconnected-pattern');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+const dots = [];
+const numDots = 55;
+for (let i = 0; i < numDots; i++) {
+  dots.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: (Math.random() - 0.5) * 0.3,
+    radius: Math.random() * 1.2 + 1
+  });
+}
+
+function drawPattern() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = 'rgba(74, 140, 255, 0.25)';
+  ctx.strokeStyle = 'rgba(74, 140, 255, 0.03)';
+  ctx.lineWidth = 0.8;
+
+  dots.forEach(dot => {
+    dot.x += dot.vx; dot.y += dot.vy;
+    if (dot.x < 0 || dot.x > canvas.width) dot.vx *= -1;
+    if (dot.y < 0 || dot.y > canvas.height) dot.vy *= -1;
+    ctx.beginPath(); ctx.arc(dot.x, dot.y, dot.radius, 0, Math.PI * 2); ctx.fill();
+  });
+
+  for (let i = 0; i < dots.length; i++) {
+    for (let j = i + 1; j < dots.length; j++) {
+      const dist = Math.hypot(dots[i].x - dots[j].x, dots[i].y - dots[j].y);
+      if (dist < 160) {
+        ctx.beginPath(); ctx.moveTo(dots[i].x, dots[i].y); ctx.lineTo(dots[j].x, dots[j].y); ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawPattern);
+}
+drawPattern();
+
+// ─── REGISTER BUBBLE MAGNETIC FILL EFFECT ───
+const regBtn = document.getElementById('reg-btn');
+if (regBtn) {
+  regBtn.addEventListener('mousemove', (e) => {
+    const rect = regBtn.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    regBtn.style.setProperty('--x', `${x}px`);
+    regBtn.style.setProperty('--y', `${y}px`);
+  });
+}
+
+// ─── DATA ENGINE FOR FAQS ───
+const ICONS = {
+  general: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.9.4-1.5 1-1.5 2.2"/><circle cx="12" cy="16.5" r="0.6" fill="currentColor"/></svg>',
+  committees: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10 12 4l10 6"/><path d="M4 10v11M20 10v11M9 10v11M15 10v11"/><path d="M3 21h18"/></svg>',
+  logistics: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>',
+  awards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h10v5a5 5 0 0 1-10 0V3z"/><path d="M12 13v4M8.5 21h7l-1-4h-5l-1 4z"/></svg>'
+};
+const CATEGORY_LABEL = { general: 'General', committees: 'Committees', logistics: 'Logistics', awards: 'Awards' };
+const FAQS = [
+  { cat:'general', num:1, q:'Do I need prior debate experience?', a:'No. Every committee features a dynamic blend of first-time and returning delegates. Chairs run a comprehensive briefing covering procedural protocol before the opening session.' },
+  { cat:'general', num:2, q:'What is the mandatory dress code?', a:'Western business formal is required for all committee sessions: sharp suits, crisp blazers, or equivalent formal wear.' },
+  { cat:'committees', num:1, q:'When are country allocations announced?', a:'Country matrices and committee assignments are finalized and distributed progressively following registration confirmation.' },
+  { cat:'committees', num:2, q:'Are position papers mandatory?', a:'Yes, submission of a well-researched position paper is required to be eligible for diplomacy and research awards.' },
+  { cat:'logistics', num:1, q:'Where and when is BMUN\'26 held?', a:'The conference unfolds over three high-intensity days right here in Manama. Precise schedules and venue directions are included inside your delegate packet.' },
+  { cat:'awards', num:1, q:'What awards are available?', a:'Committees confer Best Delegate, Outstanding Delegate, Honorable Mention, and Best Position Paper accolades based on diplomatic performance and collaboration.' }
+];
+
+const grid = document.getElementById('grid');
+function render(){
+  FAQS.forEach((item) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="card-meta">
+          <div class="card-num"><span class="card-icon">${ICONS[item.cat]}</span>${String(item.num).padStart(2,'0')} // ${CATEGORY_LABEL[item.cat].toUpperCase()}</div>
+          <h3 class="question">${item.q}</h3>
+        </div>
+        <div class="toggle">DETAILS <span class="arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span></div>
+      </div>
+      <div class="answer-wrap"><div class="answer-inner"><p class="answer">${item.a}</p></div></div>
+    `;
+    card.addEventListener('click', () => card.classList.toggle('open'));
+    grid.appendChild(card);
+  });
+}
+render();
+</script>
+
+<script>
+(function initInterPageTextTransition() {
+  var overlay = document.getElementById('page-text-transition');
+  var label = document.getElementById('page-text-transition-label');
+  if (!overlay || !label) return;
+
+  var pageNames = {
+    'index.html': 'HOME',
+    'councils1.html': 'COUNCILS',
+    'informations1.html': 'INFORMATION',
+    'information1.html': 'INFORMATION',
+    'gallery.html': 'GALLERY',
+    'register1.html': 'REGISTER'
+  };
+
+  function getPageLabel(href) {
+    try {
+      var url = new URL(href, window.location.href);
+      var file = url.pathname.split('/').pop() || 'index.html';
+      return pageNames[file.toLowerCase()] || file.replace(/\.html$/i, '').toUpperCase();
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function isIndexPage(href) {
+    try {
+      var url = new URL(href, window.location.href);
+      var file = (url.pathname.split('/').pop() || 'index.html').toLowerCase();
+      return file === 'index.html' || file === '';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function showLabel(text, onDone) {
+    label.textContent = text;
+    overlay.classList.remove('exit');
+    overlay.classList.add('active');
+    overlay.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(function() {
+      overlay.classList.add('show-label');
+      setTimeout(function() {
+        overlay.classList.add('exit');
+        setTimeout(function() {
+          overlay.classList.remove('active', 'show-label', 'exit');
+          overlay.setAttribute('aria-hidden', 'true');
+          if (onDone) onDone();
+        }, 320);
+      }, onDone ? 380 : 520);
+    });
+  }
+
+  var incoming = sessionStorage.getItem('bmun-page-transition');
+  if (incoming) {
+    sessionStorage.removeItem('bmun-page-transition');
+    showLabel(incoming);
+  }
+
+  document.querySelectorAll('a[href]').forEach(function(link) {
+    var href = link.getAttribute('href');
+    var onclickAttr = link.getAttribute('onclick') || '';
+
+    if (!href) return;
+    if (href.startsWith('#')) return;
+    if (/^(mailto:|tel:|javascript:)/i.test(href)) return;
+    if (onclickAttr.indexOf('return false') !== -1) return;
+    if (link.target === '_blank') return;
+
+    var isExternal = false;
+    try {
+      var url = new URL(href, window.location.href);
+      isExternal = url.hostname !== window.location.hostname;
+    } catch (e) {
+      isExternal = false;
+    }
+    if (isExternal) return;
+
+    link.addEventListener('click', function(e) {
+      if (isIndexPage(href)) return;
+      e.preventDefault();
+      var destLabel = getPageLabel(href);
+      sessionStorage.setItem('bmun-page-transition', destLabel);
+      showLabel(destLabel, function() {
+        window.location.href = href;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

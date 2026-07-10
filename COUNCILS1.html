@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Official Committee Portals for BMUN'26.">
+    <title>Councils | BMUN'26</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@600;700&family=Raleway:wght@300;400;600&family=Lato:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===================== GLOBAL & BASE VARIABLES ===================== */
+        :root {
+            --royal-dark: #020308;
+            --royal-blue: #2563eb;
+            --royal-gold: #dfba48;
+            --antique-gold: #d4af37;
+            --glass-card: rgba(2, 3, 8, 0.6);
+            --glass-border: rgba(212, 175, 55, 0.2);
+            --parchment: #fdfaf2;
+            --ios-blur: blur(25px);
+        }
+        
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Lato', sans-serif;
+            background-color: var(--royal-dark);
+            color: var(--parchment);
+            overflow-x: hidden;
+        }
+
+        /* ===================== HEADER & NAVIGATION ===================== */
+        .header-container {
+            position: fixed;
+            top: 24px;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 0 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .brand-left {
+            pointer-events: auto;
+            background: rgba(10, 12, 20, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 9999px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .brand-logo {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .nav-right-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-pill-right {
+            pointer-events: auto;
+            background: rgba(10, 12, 20, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 9999px;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            height: 54px;
+        }
+
+        .nav-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 40px;
+            padding: 0 14px;
+            color: rgba(255, 255, 255, 0.7);
+            border-radius: 9999px;
+            text-decoration: none;
+            transition: gap 0.35s cubic-bezier(0.25, 1, 0.5, 1), padding 0.35s cubic-bezier(0.25, 1, 0.5, 1), color 0.2s ease, background-color 0.2s ease;
+            background: transparent;
+            border: 1px solid transparent;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: #ffffff;
+            padding: 0 18px;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-item i {
+            position: relative;
+            z-index: 2;
+            font-size: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-text {
+            position: relative;
+            z-index: 2;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.15rem;
+            letter-spacing: 0.04em;
+            max-width: 0;
+            opacity: 0;
+            white-space: nowrap;
+            transition: max-width 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease;
+        }
+
+        .nav-item:hover .nav-text, .nav-item.active .nav-text {
+            max-width: 120px;
+            opacity: 1;
+        }
+
+        /* ===================== REGISTER BUBBLE ===================== */
+        .register-bubble {
+            pointer-events: auto;
+            position: relative;
+            background: rgba(37, 99, 235, 0.15);
+            border: 1px solid rgba(37, 99, 235, 0.4);
+            border-radius: 9999px;
+            padding: 6px 36px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 8px 32px rgba(37, 99, 235, 0.15);
+            overflow: hidden;
+            transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s ease;
+        }
+
+        .register-bubble::before {
+            content: '';
+            position: absolute;
+            top: var(--y, 50%);
+            left: var(--x, 50%);
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(37, 99, 235, 1) 0%, rgba(29, 78, 216, 0.8) 70%, transparent 100%);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s ease, height 0.5s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .register-bubble:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .register-bubble:hover {
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 12px 40px rgba(37, 99, 235, 0.4);
+            transform: scale(1.02);
+        }
+
+        .register-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 0.06em;
+        }
+
+        .register-content i {
+            font-size: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .register-bubble:hover .register-content i {
+            transform: translateX(4px) scale(1.1);
+        }
+
+        /* ===================== SLIDER & WORKSPACE MATRIX ===================== */
+        #slider-workspace {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .slider-list {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slider-item {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.8s;
+            z-index: 10;
+        }
+
+        .slider-item.active-slide {
+            opacity: 1;
+            visibility: visible;
+            z-index: 20;
+        }
+
+        .slider-item .bg-image {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.45) contrast(1.05) saturate(1.1);
+            transform: scale(1.08);
+            transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .slider-item.active-slide .bg-image {
+            transform: scale(1);
+        }
+
+        .slider-content {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 8%;
+            width: 540px;
+            max-width: 85%;
+            z-index: 40;
+            pointer-events: none;
+        }
+
+        .slider-content > * { pointer-events: auto; }
+
+        .slider-content .slide-badge {
+            font-family: 'Raleway', sans-serif;
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--antique-gold);
+            margin-bottom: 12px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .slider-content .slide-title {
+            font-family: 'Cinzel', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: 3px;
+            margin-bottom: 24px;
+            color: #ffffff;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .slider-content .slide-desc {
+            font-family: 'Raleway', sans-serif;
+            font-size: 15px;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.85);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .slider-item.active-slide .slide-badge { animation: slideUpClear 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.3s forwards; }
+        .slider-item.active-slide .slide-title { animation: slideUpClear 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.45s forwards; }
+        .slider-item.active-slide .slide-desc { animation: slideUpClear 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.6s forwards; }
+
+        @keyframes slideUpClear { to { opacity: 1; transform: translateY(0); } }
+
+        .slider-control-panel {
+            position: absolute;
+            top: 50%;
+            right: 4%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            z-index: 100;
+        }
+
+        .arrow-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(2, 3, 8, 0.5);
+            border: 1px solid var(--glass-border);
+            color: var(--antique-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        
+        .arrow-btn:hover {
+            background: var(--antique-gold);
+            color: var(--royal-dark);
+            border-color: var(--antique-gold);
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .slider-indicators { display: flex; flex-direction: column; gap: 12px; margin: 8px 0; }
+        .indicator-dot { width: 6px; height: 24px; background: rgba(255, 255, 255, 0.15); border-radius: 9999px; cursor: pointer; transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); }
+        .indicator-dot.active { background: var(--antique-gold); height: 48px; box-shadow: 0 0 15px var(--antique-gold); }
+
+        /* ===================== INTER-PAGE TEXT TRANSITION ===================== */
+        .page-text-transition-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99998;
+            background: #020308;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+        .page-text-transition-overlay.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .page-text-transition-label {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(42px, 10vw, 108px);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            line-height: 1;
+            color: #ffffff;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+            transform: translateY(30px);
+            opacity: 0;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+        }
+        .page-text-transition-overlay.show-label .page-text-transition-label {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .page-text-transition-overlay.exit .page-text-transition-label {
+            transform: translateY(-20px);
+            opacity: 0;
+            transition-duration: 0.3s;
+        }
+
+        /* ===================== MEDIA QUERIES ===================== */
+        @media (max-width: 1024px) {
+            .header-container { flex-direction: column; gap: 14px; top: 12px; padding: 0 16px; }
+            .brand-left { width: 100%; justify-content: center; }
+            .nav-right-wrapper { width: 100%; justify-content: center; flex-wrap: wrap; gap: 10px; }
+            .nav-pill-right { flex-grow: 1; justify-content: center; height: auto; padding: 6px; flex-wrap: wrap; }
+            .register-bubble { flex-grow: 1; height: 54px; }
+            .slider-content { left: 6%; width: 88%; text-align: center; display: flex; flex-direction: column; align-items: center; }
+            .slider-control-panel { right: 2%; }
+            .slider-content .slide-title { font-size: 3.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page-text-transition" class="page-text-transition-overlay" aria-hidden="true">
+        <div class="page-text-transition-label" id="page-text-transition-label"></div>
+    </div>
+
+    <div class="header-container" id="global-header">
+        <a href="index.html" class="brand-left">
+            <img src="bmunlogo.png" alt="BMUN Logo" class="brand-logo">
+        </a>
+        
+        <div class="nav-right-wrapper">
+            <div class="nav-pill-right">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-home"></i><span class="nav-text">HOME</span>
+                </a>
+                <a href="COUNCILS1.html" class="nav-item active">
+                    <i class="fas fa-users"></i><span class="nav-text">COUNCILS</span>
+                </a>
+                <a href="INFORMATION1.html" class="nav-item">
+                    <i class="fas fa-info-circle"></i><span class="nav-text">INFORMATION</span>
+                </a>
+                <a href="GALLERY.html" class="nav-item">
+                    <i class="fas fa-images"></i><span class="nav-text">GALLERY</span>
+                </a>
+            </div>
+
+            <a href="REGISTER1.html" class="register-bubble" id="magnetic-reg-btn">
+                <div class="register-content">
+                    <span>REGISTER</span>
+                    <i class="fas fa-arrow-right-to-bracket"></i>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div id="slider-workspace">
+        <div class="slider-list">
+            
+            <div class="slider-item active-slide" data-index="0">
+                <div class="bg-image" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=90');"></div>
+                <div class="slider-content">
+                    <div class="slide-badge">General Assembly // DISEC</div>
+                    <h2 class="slide-title">DISEC</h2>
+                    <p class="slide-desc">Evaluating modern gray-zone proliferation vectors, algorithmic space combat threat structures, and global disarmament stabilization protocols across multi-jurisdictional borders.</p>
+                </div>
+            </div>
+
+            <div class="slider-item" data-index="1">
+                <div class="bg-image" style="background-image: url('https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1920&q=90');"></div>
+                <div class="slider-content">
+                    <div class="slide-badge">Crisis Matrix // UNSC</div>
+                    <h2 class="slide-title">UNSC</h2>
+                    <p class="slide-desc">Managing immediate high-intensity kinetic conflicts, rapid security mandate updates, and enforceable deployment directives in volatile regional theaters under active fire.</p>
+                </div>
+            </div>
+
+            <div class="slider-item" data-index="2">
+                <div class="bg-image" style="background-image: url('https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1920&q=90');"></div>
+                <div class="slider-content">
+                    <div class="slide-badge">Economic Assembly // ECOFIN</div>
+                    <h2 class="slide-title">ECOFIN</h2>
+                    <p class="slide-desc">Re-engineering sovereign debt structures, cross-border transactional liquidity limits, and trade isolation protocols amidst systemic shifts in supply chains.</p>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="slider-control-panel">
+            <button class="arrow-btn" id="prev-slide" aria-label="Previous Slide">
+                <i class="fas fa-chevron-up"></i>
+            </button>
+            
+            <div class="slider-indicators" id="indicator-track">
+                <div class="indicator-dot active" data-target="0"></div>
+                <div class="indicator-dot" data-target="1"></div>
+                <div class="indicator-dot" data-target="2"></div>
+            </div>
+
+            <button class="arrow-btn" id="next-slide" aria-label="Next Slide">
+                <i class="fas fa-chevron-down"></i>
+            </button>
+        </div>
+    </div>
+    <script>
+        const sliderWorkspace = document.getElementById('slider-workspace');
+
+        /* ── INITIALIZATION ── */
+        document.addEventListener('DOMContentLoaded', () => {
+            initPremiumCarousel();
+            initRegisterCursorTracker();
+        });
+
+        /* ── REGISTER CTA MAGNETIC EFFECT MODULE ── */
+        function initRegisterCursorTracker() {
+            const regBtn = document.getElementById('magnetic-reg-btn');
+            if (!regBtn) return;
+
+            regBtn.addEventListener('mousemove', function(e) {
+                const rect = regBtn.getBoundingClientRect();
+                const x = e.clientX - rect.left; 
+                const y = e.clientY - rect.top;  
+                
+                regBtn.style.setProperty('--x', `${x}px`);
+                regBtn.style.setProperty('--y', `${y}px`);
+            });
+        }
+
+        /* ── CAROUSEL ENGINE MODULE ── */
+        let globalSwitchSlide;
+        function initPremiumCarousel() {
+            const items = document.querySelectorAll('.slider-item');
+            const dots = document.querySelectorAll('.indicator-dot');
+            const prevBtn = document.getElementById('prev-slide');
+            const nextBtn = document.getElementById('next-slide');
+            let currentIndex = 0;
+            let isTransitioning = false;
+
+            function switchSlide(nextIndex) {
+                if (isTransitioning || nextIndex === currentIndex) return;
+                isTransitioning = true;
+
+                items[currentIndex].classList.remove('active-slide');
+                dots[currentIndex].classList.remove('active');
+
+                currentIndex = nextIndex;
+
+                items[currentIndex].classList.add('active-slide');
+                dots[currentIndex].classList.add('active');
+
+                setTimeout(() => { isTransitioning = false; }, 800);
+            }
+            globalSwitchSlide = switchSlide;
+
+            nextBtn.addEventListener('click', () => {
+                const next = (currentIndex + 1) >= items.length ? 0 : currentIndex + 1;
+                switchSlide(next);
+            });
+
+            prevBtn.addEventListener('click', () => {
+                const prev = (currentIndex - 1) < 0 ? items.length - 1 : currentIndex - 1;
+                switchSlide(prev);
+            });
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const target = parseInt(dot.getAttribute('data-target'));
+                    switchSlide(target);
+                });
+            });
+
+            window.addEventListener('wheel', (e) => {
+                if (isTransitioning) return;
+                if (e.deltaY > 40) { nextBtn.click(); } else if (e.deltaY < -40) { prevBtn.click(); }
+            });
+        }
+
+    </script>
+
+    <script>
+    (function initInterPageTextTransition() {
+      var overlay = document.getElementById('page-text-transition');
+      var label = document.getElementById('page-text-transition-label');
+      if (!overlay || !label) return;
+
+      var pageNames = {
+        'index.html': 'HOME',
+        'councils1.html': 'COUNCILS',
+        'informations1.html': 'INFORMATION',
+        'information1.html': 'INFORMATION',
+        'gallery.html': 'GALLERY',
+        'register1.html': 'REGISTER'
+      };
+
+      function getPageLabel(href) {
+        try {
+          var url = new URL(href, window.location.href);
+          var file = url.pathname.split('/').pop() || 'index.html';
+          return pageNames[file.toLowerCase()] || file.replace(/\.html$/i, '').toUpperCase();
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function isIndexPage(href) {
+        try {
+          var url = new URL(href, window.location.href);
+          var file = (url.pathname.split('/').pop() || 'index.html').toLowerCase();
+          return file === 'index.html' || file === '';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function showLabel(text, onDone) {
+        label.textContent = text;
+        overlay.classList.remove('exit');
+        overlay.classList.add('active');
+        overlay.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(function() {
+          overlay.classList.add('show-label');
+          setTimeout(function() {
+            overlay.classList.add('exit');
+            setTimeout(function() {
+              overlay.classList.remove('active', 'show-label', 'exit');
+              overlay.setAttribute('aria-hidden', 'true');
+              if (onDone) onDone();
+            }, 320);
+          }, onDone ? 380 : 520);
+        });
+      }
+
+      var incoming = sessionStorage.getItem('bmun-page-transition');
+      if (incoming) {
+        sessionStorage.removeItem('bmun-page-transition');
+        showLabel(incoming);
+      }
+
+      document.querySelectorAll('a[href]').forEach(function(link) {
+        var href = link.getAttribute('href');
+        var onclickAttr = link.getAttribute('onclick') || '';
+
+        if (!href) return;
+        if (href.startsWith('#')) return;
+        if (/^(mailto:|tel:|javascript:)/i.test(href)) return;
+        if (onclickAttr.indexOf('return false') !== -1) return;
+        if (link.target === '_blank') return;
+
+        var isExternal = false;
+        try {
+          var url = new URL(href, window.location.href);
+          isExternal = url.hostname !== window.location.hostname;
+        } catch (e) {
+          isExternal = false;
+        }
+        if (isExternal) return;
+
+        link.addEventListener('click', function(e) {
+          if (isIndexPage(href)) return;
+          e.preventDefault();
+          var destLabel = getPageLabel(href);
+          sessionStorage.setItem('bmun-page-transition', destLabel);
+          showLabel(destLabel, function() {
+            window.location.href = href;
+          });
+        });
+      });
+    })();
+    </script>
+</body>
+</html>
